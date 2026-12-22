@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mail Studio · Email simulator</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/screen.css">
+  <link rel="stylesheet" href="css/thread.css">
+  <link rel="stylesheet" href="css/status.css">
+  <link rel="stylesheet" href="css/crop.css">
+  <script defer src="assets/embedded.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/store.js"></script>
+  <script defer src="js/crop.js"></script>
+  <script defer src="js/capture.js"></script>
+  <script defer src="js/status.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/thread.js"></script>
+  <script defer src="js/screens.js"></script>
+  <script defer src="js/editor.js"></script>
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner">
+    <div class="brand"><img src="assets/mark.svg" width="37" height="37" alt="">Mail Studio</div>
+    <nav class="seg views" aria-label="Screen type">
+      <button data-act="mode" data-value="phone"><i data-icon="Smartphone"></i>Phone</button>
+      <button data-act="mode" data-value="web"><i data-icon="Monitor"></i>Web</button>
+    </nav>
+    <div class="utilities">
+      <span id="save-status" role="status"></span>
+      <button data-act="help" class="square" title="How to use Mail Studio" aria-label="Help"><i data-icon="CircleHelp"></i></button>
+      <button data-act="project" class="secondary"><i data-icon="FolderOpen"></i>Project<i data-icon="ChevronDown"></i></button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="workspace">
+      <section class="desk" aria-label="Email editor">
+        <div class="editor card">
+          <div class="desk-head"><h1><i data-icon="Pencil"></i>Compose</h1><button data-act="clear" title="Clear both mailboxes" class="clear"><i data-icon="Trash2"></i>Clear mail</button></div>
+          <form id="editor"></form>
+        </div>
+        <div class="note"><i data-icon="Lock"></i>Local simulation. No real emails are sent.</div>
+      </section>
+      <div class="previews">
+        <section class="pane" data-box="0" aria-label="Sender mailbox"></section>
+        <section class="pane" data-box="1" aria-label="Receiver mailbox"></section>
+      </div>
+    </div>
+    <section class="settings card" id="settings" aria-label="Screen settings"></section>
+  </main>
+  <footer class="credit">Mail Studio by <strong>Sahil Malik</strong></footer>
+  <div class="shade" hidden data-act="exit"></div>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript in your browser to open Mail Studio.</noscript>
+</body></html>
+

@@ -1,0 +1,242 @@
+/* All dimensions are in preview pixels. The outer preview handles export scaling. */
+.mail-screen .mt-thread {
+  padding: 0 7px 14px;
+  color: #252527;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.mail-screen .mt-thread :where(button) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  letter-spacing: inherit;
+}
+.mail-screen .mt-thread button:focus-visible {outline: 2px solid #1967d2; outline-offset: 2px}
+.mail-screen .mt-thread svg {display: block; flex-shrink: 0}
+.mail-screen .mt-title {display: flex; align-items: center; padding: 5px 0 6px 7px}
+.mail-screen .mt-subject {
+  flex: 1;
+  min-width: 0;
+  font-size: 19.5px;
+  line-height: 28px;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.mail-screen .mt-badge {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 0 6px;
+  border-radius: 3.5px;
+  background: #d6e4ff;
+  color: #234a94;
+  font-size: 10.5px;
+  line-height: 14.5px;
+}
+.mail-screen .mt-star {
+  display: grid;
+  flex: 0 0 28px;
+  height: 32px;
+  place-items: center;
+  color: #5e5e63;
+  border-radius: 50%;
+}
+.mail-screen .mt-star[aria-pressed="true"] {color: #6375a4}
+.mail-screen .mt-messages {display: flex; flex-direction: column; gap: 1.5px}
+.mail-screen .mt-message {
+  padding: 17.5px 14px 30px;
+  margin: 0;
+  border-radius: 4px;
+  background: #f8f8fa;
+  font-size: 12px;
+  line-height: 14.3px;
+  min-width: 0;
+}
+.mail-screen .mt-message:first-child {border-top-left-radius: 14px; border-top-right-radius: 14px}
+.mail-screen .mt-message:last-child {border-bottom-left-radius: 14px; border-bottom-right-radius: 14px}
+.mail-screen .mt-heading {display: flex; align-items: flex-start}
+.mail-screen .mt-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  height: 42px;
+  margin-right: 14px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.mail-screen .mt-compact {min-width: 0; flex: 1}
+.mail-screen .mt-row {display: flex; gap: 4px; align-items: baseline; line-height: 18px}
+.mail-screen .mt-byline {display: flex; align-items: baseline; gap: 6px; min-width: 0}
+.mail-screen .mt-name,
+.mail-screen .mt-email,
+.mail-screen .mt-recipient span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.mail-screen .mt-name {font-weight: 600; font-size: 14px}
+.mail-screen .mt-date {font-size: 11px; color: #505055; flex-shrink: 0; white-space: nowrap}
+.mail-screen .mt-recipient {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 3px;
+  margin-top: 5px;
+  color: #505055;
+  font-size: 12.5px;
+  line-height: 17px;
+}
+.mail-screen .mt-controls {display: flex; flex: none; margin-right: -11px}
+.mail-screen .mt-control {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 35px;
+  color: #505055;
+  border-radius: 50%;
+}
+.mail-screen .mt-control:last-child {width: 32px}
+.mail-screen .mt-collapsed {padding-bottom: 21px}
+.mail-screen .mt-snippet {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: #505055;
+  font-size: 12.5px;
+  line-height: 15.5px;
+  overflow-wrap: anywhere;
+  width: 100%;
+  margin-top: 3px;
+}
+
+/* The expanded envelope sits between the author row and the message text. */
+.mail-screen .mt-body {display: flow-root; margin-top: 24px; color: #080809}
+.mail-screen .mt-addresses {
+  display: grid;
+  grid-template-columns: 37.5px minmax(0, 1fr);
+  row-gap: 8px;
+  margin: -5px 0 24px;
+  border-radius: 11px;
+  background: #eeeef0;
+  color: #505055;
+  font-size: 12.5px;
+  line-height: 18px;
+  padding: 9px 9px 34px;
+}
+.mail-screen .mt-address-name {color: #252527}
+.mail-screen .mt-address-dot {color: #66676b}
+.mail-screen .mt-security {grid-column: 2; justify-self: start; color: #397be9}
+.mail-screen .mt-copy,
+.mail-screen .mt-sig-copy > div {white-space: pre-wrap; overflow-wrap: anywhere}
+.mail-screen .mt-body [data-act="edit"] {cursor: pointer}
+.mail-screen .mt-link {
+  display: inline;
+  color: #0b57c8;
+  vertical-align: baseline;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mail-screen .mt-signature {margin-top: 16px}
+.mail-screen .mt-sig-photo {display: flex; align-items: center; line-height: 1.25}
+.mail-screen .mt-sig-image {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  flex-shrink: 0;
+  margin: 0 13px 0 5px;
+  border-radius: 50%;
+}
+.mail-screen .mt-sig-photo .mt-sig-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 89px;
+  border-left: 1px solid #555;
+  padding-left: 8px;
+  min-width: 0;
+}
+.mail-screen .mt-sig-photo .mt-sig-copy > div:first-child::first-line,
+.mail-screen .mt-sig-link {font-weight: 700; font-size: 1.08em}
+.mail-screen .mt-quote-toggle {display: block; margin-top: 24px; color: #0b57c8; font-size: 11.5px}
+.mail-screen .mt-quote {
+  margin: 15px 0 0 5px;
+  padding: 0 0 0 9px;
+  border-left: 1px solid #cacaca;
+}
+.mail-screen .mt-attribution {font-size: .96em; margin-bottom: 14px}
+.mail-screen .mt-earlier {color: #707175; margin-top: 8px}
+.mail-screen .mt-photo {display: block; margin-top: 14px; width: 100%; max-width: 600px}
+.mail-screen .mt-photo:first-child {margin-top: 0}
+.mail-screen .mt-photo img {display: block; max-height: 260px; max-width: 100%; border-radius: 8px}
+.mail-screen .mt-files,
+.mail-screen .mt-reactions {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px}
+.mail-screen .mt-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px;
+  width: 220px;
+  max-width: 100%;
+  border: 1px solid #d9dce1;
+  border-radius: 8px;
+  color: #44474c;
+}
+.mail-screen .mt-file span {min-width: 0; flex: 1}
+.mail-screen .mt-file strong {font-weight: 500; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.mail-screen .mt-file small {display: block; color: #606367; font-size: .86em}
+.mail-screen .mt-reaction {padding: 4px 9px; font-size: 14px; border-radius: 20px; border: 1px solid #d9dce1}
+.mail-screen .mt-mine {color: #174ea6; border-color: #aecbfa; background: #e8f0fe}
+.mail-screen .mt-control:hover,
+.mail-screen .mt-star:hover,
+.mail-screen .mt-reaction:hover,
+.mail-screen .mt-file:hover {background-color: #2021240c}
+.mail-screen .mt-security:hover,
+.mail-screen .mt-quote-toggle:hover,
+.mail-screen .mt-link:hover {text-decoration: underline}
+
+/* The web view uses a single white reading surface and aligned message bodies. */
+.mail-screen.web .mt-thread {padding: 0; background: #fff; color: #202124}
+.mail-screen.web .mt-title {padding: 15px 18px 16px 76px; gap: 16px}
+.mail-screen.web .mt-subject {font-size: 22px; line-height: 30px}
+.mail-screen.web .mt-badge {background: #e8eaed; color: #3c4043; font-size: 11px; line-height: 17px}
+.mail-screen.web .mt-star {flex-basis: 36px; height: 36px}
+.mail-screen.web .mt-star[aria-pressed="true"] {color: #f4b400}
+.mail-screen.web .mt-messages {gap: 0}
+.mail-screen.web .mt-message {padding: 16px 20px 25px; background: #fff; border-radius: 0; font-size: 14px; line-height: 20px}
+.mail-screen.web .mt-message + .mt-message {border-top: 1px solid #e5e7e9}
+.mail-screen.web .mt-collapsed {padding-block: 12px}
+.mail-screen.web .mt-avatar {flex-basis: 40px; height: 40px; margin-right: 16px}
+.mail-screen.web .mt-row {align-items: baseline; gap: 12px; line-height: 20px}
+.mail-screen.web .mt-email,
+.mail-screen.web .mt-date {font-size: 12px; color: #5f6368}
+.mail-screen.web .mt-name {flex-shrink: .5}
+.mail-screen.web .mt-date {margin-left: auto}
+.mail-screen.web .mt-recipient {margin-top: 1px; font-size: 12px}
+.mail-screen.web .mt-controls {margin: -7px -7px 0 12px}
+.mail-screen.web .mt-control {width: 36px; height: 36px}
+.mail-screen.web .mt-snippet {font-size: 13px; line-height: 18px; margin-top: 1px; -webkit-line-clamp: 1}
+.mail-screen.web .mt-body {margin: 14px 0 0 56px; color: #222; font-family: Arial, sans-serif}
+.mail-screen.web .mt-addresses {
+  max-width: 460px;
+  margin: -6px 0 20px;
+  padding: 13px 16px;
+  background-color: white;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  box-shadow: 0 2px 7px #20212421;
+  grid-template-columns: 55px minmax(0, 1fr);
+  row-gap: 5px;
+  font-size: 13px;
+}
+.mail-screen.web .mt-link {text-decoration: underline}
+.mail-screen.web .mt-quote-toggle {font-size: 12px; margin-top: 18px}
+.mail-screen.web .mt-quote {padding-left: 12px; color: #404040}
+.mail-screen.web .mt-photo img {max-height: 450px}

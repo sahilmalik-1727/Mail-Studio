@@ -1,0 +1,27 @@
+/* Phone status artwork is included in the PNG, at the same scale as the chat. */
+.mail-screen .status-bar {
+  height: 31px; flex: none; display: flex; position: relative; align-items: center;
+  justify-content: space-between; padding: 1px 12px 0 14px;
+  color: #111; background: var(--bar); font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  user-select: none; direction: ltr;
+}
+.mail-screen.dark .status-bar { color: #fff; }
+.mail-screen .status-time { font-size: 13.5px; line-height: 1; letter-spacing: -.3px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.mail-screen .camera-hole {
+  position: absolute; width: 16px; height: 16px; top: 50%; left: 50%;
+  transform: translate(-50%,-50%); border-radius: 50%;
+  background: radial-gradient(circle at 51% 47%, #141922 0 12%, #07090c 18% 32%, #010203 36%);
+  box-shadow: 0 0 0 .55px #353535, inset 0 0 0 .75px #17191b;
+}
+.mail-screen .camera-hole::before { content: ""; position: absolute; background: #384552; border-radius: 50%; width: 1.5px; height: 1.5px; top: 5px; left: 6px; }
+.mail-screen .network-icons { display: flex; align-items: center; gap: 2.3px; }
+.mail-screen .network-icons svg { display: block; flex: none; }
+.mail-screen .battery-pill {
+  width: 22.5px; height: 12.8px; background: rgb(16 16 16 / 37%); position: relative; border-radius: 8px;
+  overflow: hidden; display: grid; place-items: center; margin-left: .6px;
+}
+.mail-screen.dark .battery-pill { background: rgb(255 255 255 / 61%); }
+.mail-screen .battery-pill::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--charge,67%); background-color: currentColor; }
+.mail-screen .battery-number { position: relative; font-size: 10px; line-height: 12.8px; font-weight: 650; color: #fff; letter-spacing: -.15px; }
+.mail-screen.dark .battery-number { color: #131518; }
+
