@@ -32,7 +32,7 @@ function timeNow(){
 }
 function updateClock(){
   const d=M.project.device, [h,m]=(d.live?timeNow().time:d.manualTime).split(':');
-  const charge=Math.min(67,Math.max(54,67-Math.floor((Date.now()-batteryStart)/drainStep)));
+  cconst charge = studioBattery(Math.min(67, Math.max(54, 67 - Math.floor((Date.now() - batteryStart) / drainStep))));
   $$('.status-time').forEach(el=>el.textContent=(+h%12||12)+':'+m);
   $$('.battery-number').forEach(el=>{
     el.textContent=charge;
