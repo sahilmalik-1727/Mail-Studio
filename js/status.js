@@ -21,18 +21,8 @@ function statusBarMarkup() {
         <rect x="14.7" y="5.9" width="4" height="18.7" rx="1.4"/>
         <rect x="19.5" y="1.6" width="4" height="23" rx="1.4"/>
       </svg>
-      <span class="battery-pill" role="img"><span class="battery-number"></span></span>
+      <span class="battery-pill" role="button" tabindex="0"><span class="battery-number"></span></span>
     </div>
   </div>`;
 }
-
-const drainStep = 5 * 60 * 1000;
-const batteryKey = 'mail-studio:battery:' + location.pathname;
-let batteryStart = Date.now();
-try {
-  const previous = Number(sessionStorage.getItem(batteryKey));
-  if (previous > 0 && previous <= batteryStart) batteryStart = previous;
-  sessionStorage.setItem(batteryKey, String(batteryStart));
-} catch { /* The simulation also runs when session storage is blocked. */ }
-
 

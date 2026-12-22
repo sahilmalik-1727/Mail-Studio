@@ -56,14 +56,27 @@ OUTPUT
   Web starts at 1440 x 900. Screen edges can be up to 8192 pixels, subject
   to a combined limit of 33,554,432 pixels.
 - Live clock uses the computer clock. Turn it off to enter a fixed time.
-  The phone battery starts at 67%, drops one point every five minutes
-  until 54%, and can be reset with the circular arrow. The clock, camera
-  cutout, Wi-Fi, signal and battery are simulated parts of the phone UI.
+  The clock, camera cutout, Wi-Fi, signal and battery are simulated.
 - Save screenshot saves one visible screen at its exact pixel size and
   current scroll position. The adjacent arrow opens the full-conversation
   or full-mailbox PNG option. Expand the sections you want included first.
   Full exports grow vertically as needed. Very large PNGs may exceed the
   browser canvas limit. Reduce the width or save individual visible screens.
+
+BATTERY PERCENTAGE
+Click the battery on either phone or scroll to Battery percentage below
+the previews. Type a number from 0 to 100, use the slider or press − and +.
+Both phones and their PNGs update immediately. Your choice is saved with
+the project. Auto drain is optional. It starts at 67% and drops one point
+every five minutes until 54%. Any manual change turns it off.
+
+PUBLISHING
+Upload the contents of the extracted folder together, including index.html,
+js, css and assets. Alternatively, use just the standalone HTML as your
+web page. Both versions include the editable battery and footer. If you
+are replacing an existing site, save a project backup first. Settings
+and conversations are stored per browser and page address.
+In Mail Studio, switch to Phone and enable Show bar to see the battery.
 
 PROJECTS AND PRIVACY
 Mail Studio is a prototype. It does not connect to Gmail, deliver email,

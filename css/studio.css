@@ -8,7 +8,7 @@ button{padding:0;margin:0;background:none;border:0;cursor:pointer}
 button:disabled,input:disabled{opacity:.5;cursor:default}
 button:focus-visible,select:focus-visible{outline:3px solid #3c70f68c;outline-offset:2px}
 svg.glyph{display:block;flex:none}
-button,.brand,.mast-inner,.utilities,.seg,.desk-head,h1,h2,.pane-head,.pane-head h2 span,#save-status,.note,.folder-picker,.export-tools,.pair,.person,.insert,.file-row,.sig-switch,.sig-switch label,.inline,.compose-mode span,.sizes,.status-settings,.sizes label,.status-settings label,.battery-control,.sizes label span,.popup-head,.actions,.edit-picture{display:flex;align-items:center}
+button,.brand,.mast-inner,.utilities,.seg,.desk-head,h1,h2,.pane-head,.pane-head h2 span,#save-status,.note,.folder-picker,.export-tools,.pair,.person,.insert,.file-row,.sig-switch,.sig-switch label,.inline,.compose-mode span,.sizes,.status-settings,.sizes label,.status-settings label,.sizes label span,.popup-head,.actions,.edit-picture{display:flex;align-items:center}
 button{justify-content:center;gap:8px;transition:background-color .15s,color .15s,box-shadow .15s}
 .wrap{width:min(1212px,calc(100% - clamp(40px,7vw,128px)));margin-inline:auto}
 .mast{background:#fff;border-bottom:1px solid var(--line)}
@@ -35,8 +35,6 @@ button{justify-content:center;gap:8px;transition:background-color .15s,color .15
 .clear svg{width:15px}
 .clear:hover{color:#b5283e;background:#fff0f3}
 main{padding:30px 0 24px}
-.credit{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 26px}
-.credit strong{font-weight:600}
 .workspace{display:grid;grid-template-columns:minmax(338px,1fr) minmax(0,2.09fr);gap:clamp(23px,2.7vw,42px);align-items:start}
 .desk{min-width:0;position:sticky;top:16px;align-self:start}
 .card{background:#fff;border-radius:18px;box-shadow:var(--shadow);border:1px solid #dee4ee}
@@ -124,14 +122,14 @@ body.focusing{overflow:hidden}
 .sizes h2,.status-settings h2{font-size:15px;min-width:142px;letter-spacing:-.1px}
 .settings h2 svg{color:#61718a}
 .sizes select,.status-settings #manualTime{width:148px;height:38px;cursor:pointer}
-.sizes label,.battery-control{gap:9px;color:#465367}
+.sizes label{gap:9px;color:#465367}
 .sizes label span{width:105px;gap:4px;height:38px;font-size:12px;color:#6e788d}
 .sizes label input{height:34px;box-shadow:none!important;border:0;padding:0}
 .sizes small{font-size:12px;color:#67758e;margin-left:auto}
 .status-settings{gap:26px;border-top:1px solid #e7ebf1}
 .status-settings #manualTime{width:129px}
-.battery-control{margin-left:auto}
-.battery-control b{font-weight:600}
+
+
 dialog.popup{position:fixed;inset:0;margin:auto;border:0;border-radius:20px;padding:23px;width:min(446px,calc(100vw - 26px));max-width:none;color:var(--ink);box-shadow:0 24px 95px #0b192f42;max-height:91dvh;overscroll-behavior:contain}
 dialog.popup::backdrop{background:#0f1b3666;backdrop-filter:blur(3px)}
 body:has(dialog[open]){overflow:hidden}
@@ -178,7 +176,7 @@ dialog.wide{width:min(880px,calc(100vw - 24px))}
  main{padding:18px 0 28px}.previews{width:100%;gap:25px}
  .pane:not(.enlarged){width:100%}.pane-head h2{font-size:17px}.desktop-mode .export-tools{width:100%}.settings{padding:0 16px;margin-top:24px}
  .sizes,.status-settings{gap:12px}.sizes select{width:100%}.sizes .secondary{width:100%}.sizes label{flex-direction:column;align-items:flex-start;flex:1;gap:5px}.sizes label span{width:100%}
- .sizes .square{align-self:flex-end;margin-bottom:3px}.battery-control{margin-left:0}
+ .sizes .square{align-self:flex-end;margin-bottom:3px}
 }
 @media(max-width:375px){.wrap,.desktop-mode .wrap{width:calc(100% - 20px)}.editor{padding-inline:12px}.utilities .secondary svg:first-child,.utilities .square,.folder-picker>svg:first-child{display:none}.pair{gap:6px}.sig-switch{font-size:11.5px}.sig-switch button svg{display:none}.person-label{width:29px}.note{font-size:11px}.menu button{font-size:13px}}
 @media(max-height:805px){.desk{position:static}}

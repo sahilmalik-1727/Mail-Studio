@@ -84,7 +84,6 @@ async function action(el){
     case 'exit': exitLarge();break;
     case 'enlarge': enlarge(i);break;
     case 'settings': showSettings();break;
-    case 'reset-battery':batteryStart=Date.now();try{sessionStorage.setItem(batteryKey,batteryStart)}catch{}updateClock();break;
     case 'save': await screenshot(i);break;
     case 'save-menu': menu(roles[i]+' screenshot',[
       ['ScanLine','Visible screen',()=>screenshot(i)],['ArrowDownToLine',t?'Full conversation':'Full mailbox list',()=>screenshot(i,true)],['Settings','Screen settings',showSettings]]);break;

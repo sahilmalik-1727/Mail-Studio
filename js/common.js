@@ -32,16 +32,10 @@ function timeNow(){
 }
 function updateClock(){
   const d=M.project.device, [h,m]=(d.live?timeNow().time:d.manualTime).split(':');
-  const charge = studioBattery(Math.min(67, Math.max(54, 67 - Math.floor((Date.now() - batteryStart) / drainStep))));
   $$('.status-time').forEach(el=>el.textContent=(+h%12||12)+':'+m);
-  $$('.battery-number').forEach(el=>{
-    el.textContent=charge;
-    el.parentNode.style.setProperty('--charge',charge+'%');
-    el.parentNode.setAttribute('aria-label',charge+'% battery');
-  });
+  BatteryPanel.show();
   $$('.camera-hole').forEach(el=>el.hidden=!d.cutout);
   if($('#manualTime')&&d.live) $('#manualTime').value=timeNow().time;
-  if($('#charge')) $('#charge').textContent=charge+'%';
 }
 let noticeTimer;
 function toast(message) {

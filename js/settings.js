@@ -29,7 +29,8 @@ function settings(){
     <label><input type="checkbox" id="cutout" ${d.cutout?'checked':''}>Camera cutout</label>
     <label><input type="checkbox" id="live" ${d.live?'checked':''}>Live clock</label>
     <input type="time" aria-label="Phone clock" id="manualTime" value="${d.manualTime}" ${d.live?'disabled':''}>
-    <span class="battery-control">Battery <b id="charge"></b>${btn('reset-battery','RotateCcw','Reset battery to 67%','','square',15)}</span></div>`:''}`;
+    </div><div id="battery-settings" class="power-panel" role="group" aria-label="Phone battery"></div>`:''}`;
+  BatteryPanel.mount($('#battery-settings'), d, saveLocal);
   const form=$('.sizes'),{wide,high}=form.elements;
   form.onsubmit=e=>{
     e.preventDefault();
@@ -76,6 +77,7 @@ function help(){
     <h3>Two local mailboxes</h3><p>Click From or To to change an account name, address, photo or default signature. The swap button switches the sender. Send adds an email to both previews and never contacts a mail server.</p>
     <h3>Browse and reply</h3><p>Use the back arrow to open the current folder. Select Inbox for received mail or Sent for outgoing mail. Click Reply on either screen to write as that account. The folder lists use the last message’s date. A thread keeps the order you write in.</p>
     <h3>Change a message</h3><p>Click a subject, body or date to edit. Click an author to collapse the message, or the arrow next to the recipient to reveal addresses and time. Use a message’s three dots to delete it on both sides. The toolbar bin moves a conversation to just that account’s Trash.</p>
+    <h3>Phone battery</h3><p>Click the battery on either phone to edit it. Type a number from 0 to 100, use the slider or press − and +. The level stays fixed on both phones. Auto drain starts at 67% and drops one point every five minutes until 54%.</p>
     <h3>Save your work</h3><p>Set screen dimensions below the previews. Save screenshot captures that screen at its current scroll position. Use the arrow beside it for a full-length PNG. Expand the messages you want to include first.</p>
     <p>Sent mail and settings save locally when browser storage is available. Project files contain both mailboxes and their attachments. Unsent drafts last until the tab closes or reloads.</p>
     </div>`);

@@ -68,7 +68,7 @@
       version: 'mail-1', profiles, threads,
       device: {
         mode: 'phone', phone: { width: 1080, height: 2340 }, web: { width: 1440, height: 900 },
-        live: true, manualTime: '12:18', cutout: true, bar: true
+        live: true, manualTime: '12:18', cutout: true, bar: true, battery: 67, batteryStarted: 0
       }
     };
   }
@@ -189,8 +189,11 @@
 
   function device(value) {
     check(value?.mode === 'phone' || value?.mode === 'web', 'display mode');
+    const {battery = 67, batteryStarted = 0} = value;
+    check(Number.isInteger(battery) && battery >= 0 && battery <= 100, 'battery percentage');
+    check(Number.isSafeInteger(batteryStarted) && batteryStarted >= 0, 'battery clock');
     return {
-      mode: value.mode, phone: size(value.phone), web: size(value.web), live: bool(value.live, 'clock setting'),
+      battery, batteryStarted, mode: value.mode, phone: size(value.phone), web: size(value.web), live: bool(value.live, 'clock setting'),
       manualTime: time(value.manualTime), cutout: bool(value.cutout, 'camera setting'), bar: bool(value.bar, 'status bar')
     };
   }
