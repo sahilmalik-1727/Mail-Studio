@@ -22,9 +22,26 @@ START A CONVERSATION
    signature. Editing a profile changes the name and address throughout
    the project, including earlier messages.
 5. Send email or Ctrl+Enter adds the message to both screens. The two
-   accounts are the only participants. Forward prepares an editable copy
+   accounts are the only interactive mailboxes. Forward prepares a copy
    between these accounts. Dates and times are local display values.
    A backdated message appears immediately. It does not schedule a send.
+
+RECIPIENTS, FILES AND LINKS
+- Select Cc or Bcc under the account rows to add addresses. Separate
+  multiple addresses with commas or semicolons. A display name such as
+  Robin Lee <robin@example.com> also works. Use X to clear that field.
+  Cc appears in both previews. Bcc only appears in the sending mailbox.
+  Expand the arrow next to “to” to show the address list and timestamp.
+  These are simulated recipients. The editor and project file contain
+  all addresses, including Bcc. Keep the project file private.
+- Click Files or drop files onto the writing area. Any file type works
+  up to 25 MB per file. Click a file card in either preview to save it.
+- Click Link to attach a web or email address with optional display text.
+  Click the link label in the editor to change it, or X to remove it.
+  In a preview, click the link to see and copy its destination. Links
+  stay local. You can also type full web addresses in the message body.
+- Forward carries attachments, links and the original Cc line. It omits
+  Bcc. New replies start with empty Cc and Bcc lists.
 
 READ AND EDIT
 - Both screen headings stay with their original accounts. Each account
@@ -35,8 +52,14 @@ READ AND EDIT
   Open a row to read it. Click a sender name to collapse a message, a
   recipient arrow to show details, or Reply to continue as that account.
   The editor Reply shortcut picks the opposite author of the latest email.
-  Conversation order follows the sequence you add messages in. The folder
-  list sorts by the final message's date and time.
+  Folder lists sort by the last message's date and time.
+- To add an earlier email, right-click any message or use its three-dot
+  menu. Choose Insert email before or Insert email after. The editor
+  starts with that mailbox as the author. Switch From and To as needed,
+  adjust the suggested date and time, and click Insert email. The new
+  message appears beside your chosen message in both previews. Placement
+  follows the option you picked, even if you change the date or time.
+  Existing quoted replies keep their original references.
 - Click a subject, message body or date to edit. In the editor, change
   any field and press Save changes. Click the photo to edit the account.
   For a single signature change, select the message and Edit signature.

@@ -144,6 +144,9 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
+.mail-screen .mt-links:not(:first-child) {margin-top: 13px}
+.mail-screen .mt-links > div + div {margin-top: 6px}
+.mail-screen .mt-links .mt-link {text-decoration: underline}
 .mail-screen .mt-signature {margin-top: 16px}
 .mail-screen .mt-sig-photo {display: flex; align-items: center; line-height: 1.25}
 .mail-screen .mt-sig-image {

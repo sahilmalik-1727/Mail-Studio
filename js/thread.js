@@ -33,6 +33,12 @@
     }
     return output + esc(value.slice(index));
   }
+  function attachedLinks(message) {
+    if (!message.links?.length) return '';
+    return '<div class="mt-links">' + message.links.map(item =>
+      '<div>'+link(item.label, item.url)+'</div>'
+    ).join('') + '</div>';
+  }
 
   function signature(message, quoted = false) {
     const {esc, img} = window.M;
@@ -64,7 +70,7 @@
       seen.add(item.id);
       const author = project.profiles[item.from];
       html += `<blockquote class="mt-quote"><div class="mt-attribution">On ${esc(timestamp(item))}, ${esc(author.name)} &lt;${link(author.email, author.email)}&gt; wrote:</div>
-        <div class="mt-copy" dir="auto">${richText(item.body)}</div>${signature(item, true)}`;
+        <div class="mt-copy" dir="auto">${richText(item.body)}</div>${attachedLinks(item)}${signature(item, true)}`;
       item = messages.get(item.quote);
       depth++;
     }
@@ -77,11 +83,18 @@
     if (!profile.name || profile.name === profile.email) return esc(profile.email);
     return `<span class="mt-address-name">${esc(profile.name)}</span> <span class="mt-address-dot">•</span> ${esc(profile.email)}`;
   }
-  function details(message) {
+  function copies(message, side) {
+    const cc=message.cc||[], bcc=message.from===side?message.bcc||[]:[];
+    return {cc,bcc};
+  }
+  function details(message, side) {
     const {project, esc} = window.M;
+    const {cc,bcc}=copies(message,side);
     return `<div class="mt-addresses">
       <span>From</span><div>${address(project.profiles[message.from])}</div>
       <span>To</span><div>${address(project.profiles[1 - message.from])}</div>
+      ${cc.length?`<span>Cc</span><div>${esc(cc.join(', '))}</div>`:''}
+      ${bcc.length?`<span>Bcc</span><div>${esc(bcc.join(', '))}</div>`:''}
       <span>Date</span><div class="mt-address-name">${esc(timestamp(message))}</div>
       <button type="button" class="mt-security" data-act="security" data-id="${esc(message.id)}">View security details</button>
     </div>`;
@@ -124,7 +137,9 @@
     const who = project.profiles[message.from];
     const target = project.profiles[1 - message.from];
     const recipient = message.from === side ? target.name || target.email : 'me';
-    const shortName = desktop ? recipient : recipient.trim().split(/\s+/)[0];
+    const {cc,bcc}=copies(message,side);
+    const extra=[...cc,...bcc].map(entry=>entry.split(/[<@]/)[0].trim().replace(/^"|"$/g,''));
+    const shortName = [desktop ? recipient : recipient.trim().split(/\s+/)[0],...extra].join(', ');
     const name = esc(who.name || who.email);
     const expanded = !view.collapsed.has(message.id);
     const showInfo = view.details.has(message.id);
@@ -139,7 +154,7 @@
     const start = `<article class="mt-message${expanded ? '' : ' mt-collapsed'}" data-message="${id}">`;
     if (!expanded) {
       const snippet = message.body.trim().replace(/\s+/g,' ').slice(0,190) ||
-        (message.image ? 'Photo' : message.attachments?.[0]?.name || 'View message');
+        (message.image ? 'Photo' : message.links?.[0]?.label || message.attachments?.[0]?.name || 'View message');
       return `${start}<div class="mt-heading">${picture}
         <div class="mt-compact"><div class="mt-row">${title}${dateButton}</div>
           <button type="button" class="mt-snippet" aria-expanded="false" data-act="collapse" data-id="${id}">${esc(snippet)}</button>
@@ -160,9 +175,9 @@
       <div class="mt-controls">${controls}</div>
     </div>
     <div class="mt-body">
-      ${showInfo ? details(message) : ''}
+      ${showInfo ? details(message, side) : ''}
       ${message.body ? `<div class="mt-copy" dir="auto" data-act="edit" data-id="${id}" title="Edit message">${richText(message.body)}</div>` : ''}
-      ${photo}${signature(message)}${files(message)}${reactions(message, side)}
+      ${attachedLinks(message)}${photo}${signature(message)}${files(message)}${reactions(message, side)}
       ${message.quote ? quoteBlock(message, context) : ''}
     </div></article>`;
   }

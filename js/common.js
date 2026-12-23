@@ -11,6 +11,9 @@ const M=window.M={icon,esc,img,avatar,project:null};
 const starPath='M12 2 14.95 8.5 22 9.15 16.68 13.9 18.3 21 12 17.3 5.7 21 7.32 13.9 2 9.15 9.05 8.5Z';
 const replyPath='<path d="m10 5-6 6 6 6M4 11h10q6 0 6 6v2" stroke-width="2.1" stroke-linejoin="miter" stroke-linecap="butt"/>';
 Object.assign(glyphs,{
+  Link:'<path d="M10 13a5 5 0 0 0 7 .1l3-3A5 5 0 0 0 13 3l-1.7 1.7M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7.1l1.7-1.7"/>',
+  InsertBefore:'<path d="M4 19h16m-8-4V3M6 9l6-6 6 6"/>',
+  InsertAfter:'<path d="M4 5h16m-8 4v12m-6-6 6 6 6-6"/>',
   Star:`<path stroke-linejoin="miter" stroke-width="1.5" d="${starPath}"/>`,
   StarFilled:`<path stroke="none" fill="currentColor" d="${starPath}"/>`,
   Reply:replyPath, Forward:'<g transform="translate(24 0) scale(-1 1)">'+replyPath+'</g>',

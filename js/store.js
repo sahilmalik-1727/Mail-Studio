@@ -19,7 +19,7 @@
     function message(id, from, date, time, body, quote = '', image = '') {
       const profile = profiles[from];
       return {
-        id, from, date, time, body, image, quote, attachments: [], reactions: ['', ''],
+        id, from, date, time, body, image, quote, attachments: [], cc: [], bcc: [], links: [], reactions: ['', ''],
         signature: {
           text: profile.signature, photo: profile.signaturePhoto,
           linkText: profile.linkText, linkUrl: profile.linkUrl
@@ -123,6 +123,49 @@
     return url;
   }
 
+  // A recipient can be an address or a display name followed by <address>.
+  // Keep quoted names intact when a list is pasted into a copy field.
+  function parseRecipients(value) {
+    const source = text(value, 'address list');
+    const entries = [];
+    let start = 0, quoted = false;
+    for (let i = 0; i <= source.length; i++) {
+      const c = source[i];
+      if (c === '"' && source[i - 1] !== '\\') quoted = !quoted;
+      if (i !== source.length && (quoted || !/[,;\n]/.test(c))) continue;
+      const entry = source.slice(start, i).trim();
+      start = i + 1;
+      if (!entry) continue;
+      const parts = /^(?:([^<>\r\n]+?)\s*<([^<>]+)>|([^<>]+))$/.exec(entry);
+      const address = parts && (parts[2] || parts[3]);
+      if (quoted || !address || !/^[^\s,;@"<>]+@[^\s,;@"<>]+$/.test(address) || /[\u0000-\u001f]/.test(entry)) {
+        throw new Error('Use email addresses separated by commas. You can include a name before <address>.');
+      }
+      entries.push(entry);
+    }
+    return entries;
+  }
+  function recipients(list = []) {
+    check(Array.isArray(list) && list.every(x => typeof x === 'string'), 'address list');
+    return parseRecipients(list.join(', '));
+  }
+  function messageLink(value) {
+    const address = text(value?.url, 'link address').trim();
+    const label = text(value.label, 'link label').trim();
+    if (!address || /[\s\\]/.test(address)) throw new Error('Enter a web or email address without spaces.');
+    let url = address;
+    const mail = /^[^\s<>@:\/]+@[^\s<>@]+$/.test(address);
+    if (mail) url = 'mailto:' + url;
+    else if (!/^[a-z][a-z\d+.-]*:/i.test(url)) url = 'https://' + url;
+    let parsed;
+    try { parsed = new URL(url); } catch { /* check below */ }
+    if (!parsed || !(/^(?:https?:\/\/)/i.test(url) && parsed.hostname && !parsed.username && !parsed.password ||
+          parsed.protocol === 'mailto:' && /^[^@]+@[^@]+$/.test(parsed.pathname))) {
+      throw new Error('Use a web address beginning with https:// or a valid email address.');
+    }
+    return { label: label || address, url };
+  }
+
   function fileData(value, raster) {
     const type = raster ? 'image' : 'attachment';
     const header = typeof value === 'string' &&
@@ -205,8 +248,10 @@
     function message(item) {
       check(item?.from === 0 || item?.from === 1, 'sender');
       check(Array.isArray(item.attachments), 'attachments');
+      check(item.links === undefined || Array.isArray(item.links), 'links');
       return {
         id: id(item.id, messageIds), from: item.from,
+        cc: recipients(item.cc), bcc: recipients(item.bcc), links: (item.links || []).map(messageLink),
         date: date(item.date), time: time(item.time), body: text(item.body, 'message body'),
         image: ['', 'coast'].includes(item.image) ? item.image : fileData(item.image, true),
         attachments: item.attachments.map(attachment), signature: signature(item.signature),
@@ -324,5 +369,5 @@
     return validate(raw);
   }
 
-  window.MailStore = Object.freeze({ load, save, toFile, fromFile, validate, example });
+  window.MailStore = Object.freeze({ load, save, toFile, fromFile, validate, example, parseRecipients, messageLink });
 })();

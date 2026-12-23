@@ -44,6 +44,29 @@ function respond(mode,i,t,m){
   startDraft(mode,i,t,m);focusEditor();
   if(mode==='forward')$('#body').setSelectionRange(0,0);
 }
+function messageMenu(i,t,m){
+  if(!m)return;
+  menu('Message options',[
+    ['Pencil','Edit message and time',()=>openEdit(t,m)],
+    ['InsertBefore','Insert email before',()=>respond('before',i,t,m)],
+    ['InsertAfter','Insert email after',()=>respond('after',i,t,m)],
+    ['Reply','Reply',()=>respond('reply',i,t,m)],['Forward','Forward',()=>respond('forward',i,t,m)],
+    ['UserRound','Edit author',()=>editIdentity(m.from)],['Trash2','Delete message on both sides',()=>removeMsg(t,m)]
+  ]);
+}
+function previewLink(url){
+  const d=modal('Link preview',`<p class="address">${esc(url)}</p><p>Links stay inside this offline preview.</p>
+    <div class="actions"><button class="secondary" data-act="close">Close</button>
+      <button class="primary">${icon('Copy',16)}Copy address</button></div>`,'small');
+  $('.primary',d).onclick=async()=>{
+    try{await navigator.clipboard.writeText(url);d.close();toast('Address copied.')}
+    catch{
+      const range=document.createRange();range.selectNodeContents($('.address',d));
+      getSelection().removeAllRanges();getSelection().addRange(range);
+      $('p + p',d).textContent='Use your device’s Copy command on the selected address.';
+    }
+  };
+}
 function allMessages(i,t){
   const v=views[i],show=t.messages.some(m=>v.collapsed.has(m.id));
   t.messages.forEach(m=>show?v.collapsed.delete(m.id):v.collapsed.add(m.id));
@@ -91,10 +114,10 @@ async function action(el){
     case 'signature':editIdentity(draft.from,true);break;
     case 'swap': {
       const d=draft, next=1-d.from;
-      if(d.mode==='edit'){d.from=next;drawEditor();break}
+      if(d.mode==='edit'||inserting(d.mode)){d.from=next;if(inserting(d.mode))d.custom=null;drawEditor();break}
       const key=d.mode+':'+d.target+':'+next;
       const other=drafts.get(key);
-      if(other&&(other.changed||other.subject||other.body||other.image||other.attachments.length||other.custom)){
+      if(other&&(other.changed||other.subject||other.body||other.image||other.attachments.length||other.custom||other.links.length||other.pending)){
         draft=other;
         toast('Opened the other account’s draft. Both drafts are kept.');
       }else{
@@ -110,9 +133,19 @@ async function action(el){
     case 'discard': {
       const d=draft;
       const discard=()=>{drafts.delete(d.key);startDraft('new',d.from)};
-      if(d.body||d.subject||d.image||d.attachments.length)ask('Discard draft?','Your saved mail will stay unchanged.','Discard',discard);else discard();break;
+      if(d.body||d.subject||d.image||d.attachments.length||d.links.length||d.cc||d.bcc||d.pending)ask('Discard draft?','Your saved mail will stay unchanged.','Discard',discard);else discard();break;
     }
+    case 'copy-field':{
+      const next=el.getAttribute('aria-expanded')!=='true'||!!draft[value];
+      draft['show_'+value]=next;drawEditor();
+      if(next)$('#editor').elements[value].focus();
+      break;
+    }
+    case 'remove-copy':draft[value]='';draft['show_'+value]=false;drawEditor();break;
     case 'attach':chooseAttachment();break;
+    case 'insert-link':editLink();break;
+    case 'edit-link':editLink(+index);break;
+    case 'remove-link':draft.links.splice(+index,1);drawFiles();break;
     case 'insert-image':choosePhoto();break;
     case 'remove-image':draft.image='';drawFiles();break;
     case 'remove-file':draft.attachments.splice(+index,1);drawFiles();break;
@@ -132,16 +165,14 @@ async function action(el){
     case 'details':case 'quote':case 'collapse':
       toggle(v[{details:'details',quote:'quotes',collapse:'collapsed'}[act]],id);renderPane(i);break;
     case 'security':modal('Security details','<p>This simulated message is stored on your device. No email was transmitted and there is no server or delivery record to verify.</p>','small');break;
-    case 'link':modal('Link preview',`<p class="address">${esc(url)}</p><p>Links stay inside this offline preview.</p>`,'small');break;
+    case 'link':previewLink(url);break;
     case 'attachment':downloadFile(m.attachments[+index]);break;
     case 'image': {
       const d=modal('Email image',`<img class="large-photo" alt="Email image" src="${img(m.image)}"><div class="actions"><button class="secondary">Edit email</button><button class="primary">Save image</button></div>`,'wide');
       $('.secondary',d).onclick=()=>{d.close();openEdit(t,m)};
       $('.primary',d).onclick=()=>{const data=img(m.image);downloadFile({data,name:'mail-image.'+data.split(/[;/]/)[1]})};break;
     }
-    case 'message-menu':menu('Message options',[
-      ['Pencil','Edit message and time',()=>openEdit(t,m)],['Reply','Reply',()=>respond('reply',i,t,m)],['Forward','Forward',()=>respond('forward',i,t,m)],
-      ['UserRound','Edit author',()=>editIdentity(m.from)],['Trash2','Delete message on both sides',()=>removeMsg(t,m)]]);break;
+    case 'message-menu':messageMenu(i,t,m);break;
     case 'thread-menu':menu('Conversation options',[
       ['Pencil','Edit subject',()=>openEdit(t,m,'subject')],['Expand','Expand or collapse messages',()=>allMessages(i,t)],
       ['SendHorizontal','Forward latest email',()=>respond('forward',i,t,m)],['ArrowDownToLine','Save full conversation',()=>screenshot(i,true)],
@@ -169,6 +200,13 @@ async function action(el){
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(el&&M.project)action(el).catch(failure);
+});
+document.addEventListener('contextmenu',e=>{
+  const card=e.target.closest('.mt-message[data-message]');
+  if(!card)return;
+  const i=+card.closest('.pane').dataset.box,t=current(i);
+  const message=t?.messages.find(m=>m.id===card.dataset.message);
+  if(message){e.preventDefault();messageMenu(i,t,message)}
 });
 document.addEventListener('change',e=>{
   if(e.target.matches('.folder-select')){

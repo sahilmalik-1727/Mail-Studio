@@ -62,6 +62,18 @@ h3{font-size:15px}
 .person>svg{color:#8290a4}
 .swap{position:absolute;bottom:50%;right:26px;border:1px solid var(--line);background:#fff;border-radius:50%;width:26px;height:26px;transform:translateY(50%);box-shadow:0 1px 2px #263a5c0f;color:var(--blue)}
 .swap:hover{background:var(--sky)}
+.insert-note{margin:-5px 0 13px;font-size:12px;line-height:1.4;color:#52637b;overflow-wrap:anywhere}
+.insert-note b{font-weight:600;color:var(--ink)}
+.copy-fields{margin:-9px 1px 13px;font-size:12px;color:#617088}
+.copy-head,.copy-row{display:flex;align-items:center;gap:6px}
+.copy-head span{flex:1}
+.copy-head button{min-width:42px;padding:4px 9px;border-radius:7px;background:#f0f4fd;color:#2858ca;line-height:18px;font-size:12px;font-weight:600}
+.copy-head button:hover,.copy-head button[aria-expanded=true]{background:#dfe9ff;color:#1547c7}
+.copy-row{margin-top:8px;position:relative}
+.copy-row label{width:26px;font-weight:600;color:#34425a}
+#editor .copy-row input{height:36px;font-size:13px;padding-right:30px;flex:1}
+.copy-row button{position:absolute;right:2px}
+.copy-fields small{display:block;margin:7px 0 0 32px;font-size:11px}
 #editor>label,.pair label,.edit-profile>label:not(.inline){display:block;min-width:0;font-size:12.5px;font-weight:600;margin:0 0 7px;color:#34425a}
 .pair{align-items:flex-start;gap:12px}
 .pair label:first-child{flex:1.15}
@@ -78,10 +90,17 @@ input::-webkit-calendar-picker-indicator{opacity:.6;cursor:pointer}
 .edit-profile textarea{height:82px;border:1px solid var(--line)}
 .insert{gap:1px;padding:3px 6px 6px}
 .insert .stretch{flex:1}
+.add-asset{height:32px;gap:5px;border-radius:7px;padding:0 8px;color:#576681;font-size:12px;font-weight:600}
+.add-asset:hover{background:#e7edfa;color:var(--blue)}
+.writing.dropping,.writing.dropping textarea{background:#e9efff}
+.writing.dropping{outline:2px dashed var(--blue)}
 .file-row{background:#f0f4ff;border-radius:8px;padding:3px 5px 3px 12px;gap:9px;margin-top:6px;font-size:12px}
 .file-row img{width:42px;height:26px;object-fit:cover;border-radius:4px}
 .file-row span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .file-row button{margin-left:auto}
+.file-row button.edit-link{margin-left:0;color:#2356c8;font-weight:550;min-width:0}
+.file-row .edit-link:hover{text-decoration:underline}
+.file-row.pending{padding-block:10px;color:#546787}
 .sig-switch{margin:16px 0 20px;gap:4px;font-size:12.5px}
 .sig-switch label,.inline,.status-settings label{gap:8px;cursor:pointer;font-weight:500}
 input[type=checkbox]{width:15px;height:15px;accent-color:var(--blue);margin:0;cursor:pointer}
@@ -179,5 +198,7 @@ dialog.wide{width:min(880px,calc(100vw - 24px))}
  .sizes .square{align-self:flex-end;margin-bottom:3px}
 }
 @media(max-width:375px){.wrap,.desktop-mode .wrap{width:calc(100% - 20px)}.editor{padding-inline:12px}.utilities .secondary svg:first-child,.utilities .square,.folder-picker>svg:first-child{display:none}.pair{gap:6px}.sig-switch{font-size:11.5px}.sig-switch button svg{display:none}.person-label{width:29px}.note{font-size:11px}.menu button{font-size:13px}}
-@media(max-height:805px){.desk{position:static}}
+@media(max-height:895px){.desk{position:static}}
+.desk:has(.copy-row:not([hidden]),.file-row,.insert-note){position:static}
+@media(max-width:345px){.add-asset{padding-inline:4px}.compose-mode span{padding-left:3px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}

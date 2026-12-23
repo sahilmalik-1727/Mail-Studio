@@ -20,7 +20,8 @@ function listFor(i){
   const stamp=t=>t.messages.at(-1).date+'T'+t.messages.at(-1).time;
   return M.project.threads.filter(t=>inFolder(t,i,folder)&&(!q||[t.subject,...t.messages.map(m=>{
     const p=M.project.profiles[m.from];
-    return [m.body,p.name,p.email,m.date,m.signature?.text,...m.attachments.map(f=>f.name)].join(' ');
+    return [m.body,p.name,p.email,m.date,m.signature?.text,...(m.cc||[]),...(m.from===i?m.bcc||[]:[]),
+      ...(m.links||[]).flatMap(link=>[link.label,link.url]),...m.attachments.map(f=>f.name)].join(' ');
   })].join(' ').toLowerCase().includes(q))).sort((a,b)=>stamp(b).localeCompare(stamp(a)));
 }
 function folderList(i) {
@@ -42,7 +43,7 @@ function inbox(i,web) {
     const count=t.messages.length>1?` <small>${t.messages.length}</small>`:'';
     const attr=`data-thread="${t.id}"`;
     const subject=esc(t.subject||'(no subject)');
-    const snippet=esc(last.body.replace(/\s+/g,' ').trim()||last.attachments[0]?.name||'Photo');
+    const snippet=esc(last.body.replace(/\s+/g,' ').trim()||last.links?.[0]?.label||last.attachments[0]?.name||'Photo');
     const star=btn('star',f.starred?'StarFilled':'Star',f.starred?'Remove star':'Star conversation',attr,'list-star '+(f.starred?'lit':''),web?18:21);
     const clip=t.messages.some(m=>m.attachments.length||m.image)?icon('Paperclip',15):'';
     if(web)return `<div class="web-row ${f.read?'':'unread'}">${star}
