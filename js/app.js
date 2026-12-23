@@ -107,6 +107,7 @@ async function action(el){
     case 'exit': exitLarge();break;
     case 'enlarge': enlarge(i);break;
     case 'settings': showSettings();break;
+    case 'save-conversation': await MailDownloads.start(i,value);break;
     case 'save': await screenshot(i);break;
     case 'save-menu': menu(roles[i]+' screenshot',[
       ['ScanLine','Visible screen',()=>screenshot(i)],['ArrowDownToLine',t?'Full conversation':'Full mailbox list',()=>screenshot(i,true)],['Settings','Screen settings',showSettings]]);break;
@@ -232,6 +233,7 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&e.target.closest('#editor'))$('#editor').requestSubmit();
 });
 (async()=>{
+  await StudioAccess.ready;
   $$('[data-icon]').forEach(node=>node.outerHTML=icon(node.dataset.icon,18));
   let saved,problem;
   try{saved=await MailStore.load()}catch(e){problem=e}

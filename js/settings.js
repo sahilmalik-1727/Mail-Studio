@@ -101,7 +101,8 @@ function enlarge(i){
   b.innerHTML=icon('Minimize2',17);b.title='Exit large preview';b.setAttribute('aria-label',b.title);
   scalePane(pane);b.focus({preventScroll:true});
 }
-async function screenshot(i,full=false){
+function screenshot(i,full=false){return StudioAccess.requireDownload(()=>saveScreenshot(i,full))}
+async function saveScreenshot(i,full){
   const pane=paneOf(i),screen=$('.mail-screen',pane),d=M.project.device;
   updateClock();
   const buttons=$$('.export-tools button',pane);

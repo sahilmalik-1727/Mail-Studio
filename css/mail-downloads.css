@@ -1,0 +1,20 @@
+.conversation-downloads {margin-top:13px;min-width:0}
+.conversation-downloads strong {font-size:12.5px;font-weight:600;color:#475369;display:block;margin-bottom:7px}
+.conversation-downloads>div {display:grid;grid-template-columns:.9fr 1.2fr 1fr;border:1px solid var(--line);background:white;box-shadow:var(--shadow);border-radius:10px;overflow:hidden}
+.conversation-downloads button {min-width:0;padding:0 4px;font-size:12px;gap:6px;justify-content:center;align-items:center;white-space:nowrap;height:39px;border-radius:0}
+.conversation-downloads button+button {border-left:1px solid var(--line)}
+.conversation-downloads button:hover {background:#f1f5ff;color:#2359ce}
+.conversation-downloads button:focus-visible {outline-offset:-3px}
+.conversation-downloads button[data-value=pdf] svg {color:#bd4540}
+.conversation-downloads button[data-value=zip] svg {color:#12806e}
+.conversation-downloads button[data-value=html] svg {color:#365fd2}
+.mail-export-dialog .mail-progress {width:100%;height:9px;accent-color:#3267e1;margin:12px 0 0}
+.mail-export-dialog .export-mail-subject {overflow-wrap:anywhere}
+.mail-export-dialog .actions [role=status] {font-size:13px;color:#475369;margin-right:auto}
+@media(min-width:790px){
+.desktop-mode .conversation-downloads{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.desktop-mode .conversation-downloads strong{margin:0}
+.desktop-mode .conversation-downloads>div{width:min(300px,100%)}
+}
+@media(max-width:520px){.conversation-downloads button{height:43px}}
+

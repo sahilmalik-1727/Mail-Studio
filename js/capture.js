@@ -2,7 +2,8 @@
 (() => {
   'use strict';
 
-  function download(blob, filename) {
+  function download(blob,filename){return StudioAccess.deliver(()=>saveBlob(blob,filename));}
+  function saveBlob(blob, filename) {
     const href = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.download = filename;
@@ -65,6 +66,7 @@
     const scroller = copy.querySelector('.mail-scroll');
     if (scroller) {
       scroller.style.overflow = 'hidden';
+      if (frame.clipHeight!=null) scroller.style.clipPath='inset(0 0 max(0px, calc(100% - '+frame.clipHeight+'px)) 0)';
       const content = scroller.querySelector('.mail-content');
       if (content) content.style.transform = 'translateY(' + -scrollTop + 'px)';
     }
@@ -94,10 +96,7 @@
     });
   }
 
-  async function save(screen, {width, height, full = false, filename = 'mail.png'}) {
-    if (!window.mailExportCSS) throw new Error('Missing preview styles. Open the complete Mail Studio package.');
-    await document.fonts.ready;
-    const frame = dimensions(screen, width, height, full);
+  async function render(screen, frame, type = 'image/png') {
     const image = await imageFromSVG(snapshot(screen, frame));
     const canvas = document.createElement('canvas');
     canvas.width = frame.width;
@@ -106,14 +105,21 @@
       const context = canvas.getContext('2d');
       if (!context) throw new Error('The browser could not allocate this PNG. Try a smaller size.');
       context.drawImage(image, 0, 0);
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      if (!blob) throw new Error('The browser could not save the PNG. Try a smaller size.');
-      download(blob, filename);
-      return {width: frame.width, height: frame.height};
+      StudioAccess.markCanvas(context);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, type, .96));
+      if (!blob || blob.type!==type) throw new Error('The browser could not save the image. Try a smaller size.');
+      return blob;
     } finally {
       canvas.width = canvas.height = 0;
     }
   }
 
-  window.MailCapture = Object.freeze({save, download});
+  async function save(screen, {width, height, full = false, filename = 'mail.png'}) {
+    if (!window.mailExportCSS) throw new Error('Missing preview styles. Open the complete Mail Studio package.');
+    await document.fonts.ready;
+    const frame = dimensions(screen, width, height, full);
+    download(await render(screen, frame), filename);
+    return {width: frame.width, height: frame.height};
+  }
+  window.MailCapture = Object.freeze({save, download, render});
 })();

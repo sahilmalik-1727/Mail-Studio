@@ -161,7 +161,8 @@ function renderPane(i,position){
     </div>
     <div class="viewport-shell" style="aspect-ratio:${width}/${height}"><div class="mail-screen ${mode}" style="width:${w}px;height:${h}px">${web?desktop(i):phone(i)}</div></div>
     <div class="export-tools"><button data-act="save">${icon('Download',17)}Save screenshot</button>
-    ${btn('save-menu','ChevronDown','More screenshot options','','more-save',18)}</div>`;
+    ${btn('save-menu','ChevronDown','More screenshot options','','more-save',18)}</div>
+    ${view.active?MailDownloads.controls(i):''}`;
   const shell=$('.viewport-shell',pane);
   watcher.observe(shell);scalePane(pane);
   const scroller=$('.mail-scroll',pane);

@@ -1,31 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="studio-locked" data-studio="Mail Studio">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Mail Studio · Email simulator</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="css/studio.css?v=4">
-  <link rel="stylesheet" href="css/screen.css?v=4">
-  <link rel="stylesheet" href="css/thread.css?v=4">
-  <link rel="stylesheet" href="css/status.css?v=4">
-  <link rel="stylesheet" href="css/crop.css?v=4">
-  <script defer src="js/battery.js?v=4"></script>
-  <script defer src="assets/embedded.js?v=4"></script>
-  <script defer src="js/icons.js?v=4"></script>
-  <script defer src="js/store.js?v=4"></script>
-  <script defer src="js/crop.js?v=4"></script>
-  <script defer src="js/capture.js?v=4"></script>
-  <script defer src="js/status.js?v=4"></script>
-  <script defer src="js/common.js?v=4"></script>
-  <script defer src="js/thread.js?v=4"></script>
-  <script defer src="js/screens.js?v=4"></script>
-  <script defer src="js/editor.js?v=4"></script>
-  <script defer src="js/settings.js?v=4"></script>
-  <script defer src="js/app.js?v=4"></script>
-  <link rel="stylesheet" href="css/battery.css?v=4">
+  <link rel="stylesheet" href="css/studio.css?v=6">
+  <link rel="stylesheet" href="css/screen.css?v=6">
+  <link rel="stylesheet" href="css/thread.css?v=6">
+  <link rel="stylesheet" href="css/status.css?v=6">
+  <link rel="stylesheet" href="css/crop.css?v=6">
+  <script defer src="js/access.js?v=6"></script>
+  <script defer src="js/battery.js?v=6"></script>
+  <script defer src="assets/embedded.js?v=6"></script>
+  <script defer src="js/icons.js?v=6"></script>
+  <script defer src="js/store.js?v=6"></script>
+  <script defer src="js/crop.js?v=6"></script>
+  <script defer src="js/capture.js?v=6"></script>
+  <script defer src="js/status.js?v=6"></script>
+  <script defer src="js/common.js?v=6"></script>
+  <script defer src="js/thread.js?v=6"></script>
+  <script defer src="js/screens.js?v=6"></script>
+  <script defer src="js/editor.js?v=6"></script>
+  <script defer src="js/settings.js?v=6"></script>
+  <script defer src="js/downloads.js?v=6"></script>
+  <script defer src="js/mail-downloads.js?v=6"></script>
+  <script defer src="js/app.js?v=6"></script>
+  <link rel="stylesheet" href="css/battery.css?v=6">
+  <link rel="stylesheet" href="css/mail-downloads.css?v=6">
+  <link rel="stylesheet" href="css/access.css?v=6">
 </head>
 <body>
+  <template id="studio-lock">
+    <dialog class="access-dialog" aria-labelledby="access-title">
+      <form method="post" action="/unlock" autocomplete="off" novalidate>
+        <div class="access-brand"><img src="assets/mark.svg" alt="">Mail Studio<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></div>
+        <h2 id="access-title">You do not have access</h2>
+        <p>Enter your access code to open Mail Studio.</p>
+        <label for="access-code">Access code</label>
+        <input type="password" id="access-code" name="code" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="access-error" autofocus required>
+        <div class="access-error" id="access-error" role="alert"></div>
+        <div class="access-actions"><button type="button" hidden>Cancel</button><button type="submit">Unlock Mail Studio</button></div>
+      </form>
+      <div class="access-by">Mail Studio by <strong>Sahil Malik</strong></div>
+    </dialog>
+  </template>
   <header class="mast"><div class="wrap mast-inner">
     <div class="brand"><img src="assets/mark.svg" width="37" height="37" alt="">Mail Studio</div>
     <nav class="seg views" aria-label="Screen type">
@@ -36,6 +55,7 @@
       <span id="save-status" role="status"></span>
       <button data-act="help" class="square" title="How to use Mail Studio" aria-label="Help"><i data-icon="CircleHelp"></i></button>
       <button data-act="project" class="secondary"><i data-icon="FolderOpen"></i>Project<i data-icon="ChevronDown"></i></button>
+      <button type="button" id="studio-watermark" title="Remove watermark" aria-label="Remove watermark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span>Remove watermark</span></button>
     </div>
   </div></header>
   <main class="wrap">

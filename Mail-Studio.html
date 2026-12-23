@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="studio-locked" data-studio="Mail Studio">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -787,6 +787,9 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
   
   
   
+  
+  
+  
   <style>
 /* Workspace controls only. The saved PNG uses the phone's own status bar. */
 .power-panel,.studio-credit {
@@ -900,8 +903,100 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
 }
 
 </style>
+  <style>
+.conversation-downloads {margin-top:13px;min-width:0}
+.conversation-downloads strong {font-size:12.5px;font-weight:600;color:#475369;display:block;margin-bottom:7px}
+.conversation-downloads>div {display:grid;grid-template-columns:.9fr 1.2fr 1fr;border:1px solid var(--line);background:white;box-shadow:var(--shadow);border-radius:10px;overflow:hidden}
+.conversation-downloads button {min-width:0;padding:0 4px;font-size:12px;gap:6px;justify-content:center;align-items:center;white-space:nowrap;height:39px;border-radius:0}
+.conversation-downloads button+button {border-left:1px solid var(--line)}
+.conversation-downloads button:hover {background:#f1f5ff;color:#2359ce}
+.conversation-downloads button:focus-visible {outline-offset:-3px}
+.conversation-downloads button[data-value=pdf] svg {color:#bd4540}
+.conversation-downloads button[data-value=zip] svg {color:#12806e}
+.conversation-downloads button[data-value=html] svg {color:#365fd2}
+.mail-export-dialog .mail-progress {width:100%;height:9px;accent-color:#3267e1;margin:12px 0 0}
+.mail-export-dialog .export-mail-subject {overflow-wrap:anywhere}
+.mail-export-dialog .actions [role=status] {font-size:13px;color:#475369;margin-right:auto}
+@media(min-width:790px){
+.desktop-mode .conversation-downloads{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.desktop-mode .conversation-downloads strong{margin:0}
+.desktop-mode .conversation-downloads>div{width:min(300px,100%)}
+}
+@media(max-width:520px){.conversation-downloads button{height:43px}}
+
+
+</style>
+  <style>
+/* Shared code prompts, header control and editor markings. */
+html[data-studio]{--access:#007957;--access-bg:#e2f5ee;--access-deep:#00583d;--access-ink:#172b25}
+html[data-studio="Mail Studio"]{--access:#2754de;--access-bg:#e8efff;--access-deep:#1742c2;--access-ink:#16223d}
+html.studio-locked{background-color:#f5f8fa;background-image:radial-gradient(#5f79851b .9px,transparent 1px);background-size:19px 19px;min-height:100%}
+html.studio-locked body{margin:0;min-height:100dvh}
+html.studio-locked body>:not(.access-dialog):not(noscript){display:none!important}
+html.studio-locked .access-dialog::backdrop{background:transparent}
+.access-dialog,.access-dialog *{box-sizing:border-box}
+.access-dialog{padding:0!important;background:#fff;color:var(--access-ink);border:1px solid #dde4e6;border-radius:22px;width:min(406px,calc(100vw - 34px));max-width:none;max-height:calc(100dvh - 30px);overflow:auto;margin:auto;box-shadow:0 18px 65px #12373315,0 3px 10px #24395209;font:14px/1.5 "Segoe UI",Arial,sans-serif;text-align:left;color-scheme:light}
+.access-dialog::backdrop{background:#10252680;backdrop-filter:blur(3px)}
+.access-dialog form{display:block;margin:0;padding:30px}
+.access-brand{display:flex;align-items:center;gap:9px;color:var(--access-ink);font-size:18px;font-weight:700;letter-spacing:-.65px;margin-bottom:25px}
+.access-brand img{width:32px;height:32px;display:block}
+.access-brand svg{margin-left:auto;width:19px;height:19px;color:var(--access)}
+.access-dialog h2{font-size:24px;font-weight:680;letter-spacing:-.82px;margin:0 0 7px;line-height:1.25}
+.access-dialog p{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#627071;margin:0 0 22px}
+.access-dialog label{display:block;font-size:13px;font-weight:630;margin:0 0 7px}
+.access-dialog input{display:block;width:100%;height:50px;letter-spacing:9px;border:1px solid #cdd7db;border-radius:10px;outline:none;color:var(--access-ink);padding:0 15px;font:22px "Segoe UI",Arial,sans-serif;letter-spacing:8px;background:#fff;text-align:center;margin:0}
+.access-dialog input:focus{border-color:var(--access);box-shadow:0 0 0 3px var(--access-bg)}
+.access-dialog input[aria-invalid]{border-color:#ba4045;box-shadow:0 0 0 3px #fff0f0}
+.access-error{min-height:21px;font-size:12.5px;margin:6px 0;color:#b0222c}
+.access-actions{display:flex;gap:10px}
+.access-dialog button{border:none;cursor:pointer;background:var(--access);color:white;border-radius:10px;height:45px;flex:1;justify-content:center;align-items:center;font:600 14px "Segoe UI",Arial,sans-serif;padding:0 10px}
+.access-dialog button[hidden]{display:none!important}
+.access-dialog button:hover{background:var(--access-deep)}
+.access-dialog button[type="button"]{background:#eef2f3;color:#485955;flex:0 1 85px}
+.access-dialog button:disabled{opacity:.6}
+.access-dialog :focus-visible{outline-offset:2px}
+.access-dialog .access-by{text-align:center;color:#687877;border-top:1px solid #e9edee;background:#f9fbfb;padding:14px;font-size:12px}
+.access-dialog .access-by strong{font-weight:650;color:#3f5353}
+.access-confirm .access-by{display:none}
+.access-confirm .access-brand{margin-bottom:20px}
+.access-confirm h2{font-size:22px}
+html.studio-stamped:not(.studio-locked) body::after,
+html.studio-stamped:not(.studio-locked) dialog[open]:not(.access-dialog)::after{
+ content:"";position:fixed;z-index:2147483645;inset:0;background-image:var(--studio-mark);background-repeat:repeat;
+ pointer-events:none;user-select:none;opacity:.8;print-color-adjust:exact;-webkit-print-color-adjust:exact
+}
+html.studio-stamped dialog[open]:not(.access-dialog)::after{position:absolute}
+#studio-watermark{display:inline-flex;gap:7px;align-items:center;justify-content:center;padding:0 12px;height:38px;flex-shrink:0;background:var(--access-bg);border:1px solid transparent;color:var(--access-deep);border-radius:9px;font-weight:620;font-size:13px;white-space:nowrap}
+#studio-watermark svg{width:17px;height:17px;flex:none}
+#studio-watermark:hover{border-color:var(--access)}
+#studio-watermark.stamp-off{background:white;border-color:#dae3e0;color:#50615e}
+.top-inner .top-actions{gap:10px}
+.mast .mast-inner{grid-template-columns:1fr auto minmax(max-content,1fr)}
+@media(max-width:1220px){.utilities #save-status{display:none}.top .subtitle{display:none}}
+@media(max-width:1010px){.top #save-state{display:none}.mast .mast-inner{grid-template-columns:1fr auto auto;column-gap:12px}}
+@media(max-width:890px){.utilities #studio-watermark span{display:none}.utilities #studio-watermark{width:36px;padding:0}}
+@media(max-width:765px){.top #studio-watermark span{display:none}.top #studio-watermark{width:35px;padding:0}.top-inner .top-actions{gap:5px}}
+@media(max-width:440px){.access-dialog form{padding:24px}.access-dialog h2{font-size:22px}.top .top-actions #project{width:34px;font-size:0;gap:0;padding:0}.top #project>.glyph:first-child{display:block}.top #project>.glyph:last-child{display:none}.top .brand{font-size:16px}.mast .utilities{gap:4px}.mast .utilities .secondary svg:first-child{display:none}}
+@media(max-width:352px){.mast .brand{font-size:16px}.mast .utilities .secondary{font-size:12px;padding:0 6px}.top .brand h1{font-size:16px}.top .brand img{width:24px;height:24px}.top #jump-settings,.top #help{padding:0 3px}.top .top-actions{gap:3px}}
+
+
+</style>
 </head>
 <body>
+  <template id="studio-lock">
+    <dialog class="access-dialog" aria-labelledby="access-title">
+      <form method="post" action="/unlock" autocomplete="off" novalidate>
+        <div class="access-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iMzgiIGhlaWdodD0iMzgiIHJ4PSIxMSIgZmlsbD0iIzI4NWFmNCIvPjxwYXRoIGZpbGw9IiNjOGRjZmYiIGQ9Ik04IDEzcTAtMiAyLTJoMjBxMiAwIDIgMmwtMTIgOXoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTggMTUuNCAyMCAyNGwxMi04LjZWMjdxMCAyLTIgMkgxMHEtMiAwLTItMloiLz48cGF0aCBmaWxsPSIjZTlmMWZmIiBkPSJNOCAxNS40IDE4IDIyLjYgOC41IDI4LjNROCAyOCA4IDI3WiIvPjwvc3ZnPgo=" alt="">Mail Studio<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg></div>
+        <h2 id="access-title">You do not have access</h2>
+        <p>Enter your access code to open Mail Studio.</p>
+        <label for="access-code">Access code</label>
+        <input type="password" id="access-code" name="code" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="access-error" autofocus required>
+        <div class="access-error" id="access-error" role="alert"></div>
+        <div class="access-actions"><button type="button" hidden>Cancel</button><button type="submit">Unlock Mail Studio</button></div>
+      </form>
+      <div class="access-by">Mail Studio by <strong>Sahil Malik</strong></div>
+    </dialog>
+  </template>
   <header class="mast"><div class="wrap mast-inner">
     <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iMzgiIGhlaWdodD0iMzgiIHJ4PSIxMSIgZmlsbD0iIzI4NWFmNCIvPjxwYXRoIGZpbGw9IiNjOGRjZmYiIGQ9Ik04IDEzcTAtMiAyLTJoMjBxMiAwIDIgMmwtMTIgOXoiLz48cGF0aCBmaWxsPSJ3aGl0ZSIgZD0iTTggMTUuNCAyMCAyNGwxMi04LjZWMjdxMCAyLTIgMkgxMHEtMiAwLTItMloiLz48cGF0aCBmaWxsPSIjZTlmMWZmIiBkPSJNOCAxNS40IDE4IDIyLjYgOC41IDI4LjNROCAyOCA4IDI3WiIvPjwvc3ZnPgo=" width="37" height="37" alt="">Mail Studio</div>
     <nav class="seg views" aria-label="Screen type">
@@ -912,6 +1007,7 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
       <span id="save-status" role="status"></span>
       <button data-act="help" class="square" title="How to use Mail Studio" aria-label="Help"><i data-icon="CircleHelp"></i></button>
       <button data-act="project" class="secondary"><i data-icon="FolderOpen"></i>Project<i data-icon="ChevronDown"></i></button>
+      <button type="button" id="studio-watermark" title="Remove watermark" aria-label="Remove watermark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><span>Remove watermark</span></button>
     </div>
   </div></header>
   <main class="wrap">
@@ -935,6 +1031,143 @@ dialog.photo-crop, .photo-crop * { box-sizing: border-box; }
   <div id="toast" role="status" hidden></div>
   <noscript>Enable JavaScript in your browser to open Mail Studio.</noscript>
 
+<script>
+'use strict';
+const StudioAccess = (() => {
+  const root=document.documentElement;
+  const hosted=root.hasAttribute('data-hosted');
+  const label=root.dataset.studio+' by Sahil Malik';
+  const control=document.getElementById('studio-watermark');
+  const template=document.getElementById('studio-lock');
+  let active=null, job=false, ticket=false, marks=true, attempts=0, waitUntil=0;
+  const tile=`<svg xmlns="http://www.w3.org/2000/svg" width="210" height="119">
+    <text x="105" y="60" text-anchor="middle" transform="rotate(-26 105 60)" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing=".15" fill="#1b3440" fill-opacity=".18" stroke="white" stroke-opacity=".28" stroke-width=".75" paint-order="stroke">${label}</text></svg>`;
+  const pattern='url("data:image/svg+xml;base64,'+btoa(tile)+'")';
+  root.style.setProperty('--studio-mark',pattern);
+  function setMarks(enabled){
+    marks=enabled;
+    root.classList.toggle('studio-stamped',enabled);
+    const text=enabled?'Remove watermark':'Restore watermark';
+    control.querySelector('span').textContent=text;
+    control.setAttribute('aria-label',text);
+    control.title=text;
+    control.classList.toggle('stamp-off',!enabled);
+  }
+  function htmlMark(){
+    if(!marks)return '';
+    return `<div aria-hidden="true" class="studio-export-mark" style='pointer-events:none;position:fixed;inset:0;z-index:2147483646;background-image:${pattern};background-repeat:repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact'></div>`;
+  }
+  function markCanvas(ctx){
+    if(!marks)return;
+    const {width,height}=ctx.canvas;
+    const web=document.body.classList.contains('desktop-mode');
+    const step=width/(web?5.2:1.84);
+    const spacing=step*.56;
+    ctx.save();
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='bold '+step*.059+'px Arial, sans-serif';
+    ctx.lineWidth=step*.005;
+    ctx.strokeStyle='rgba(255,255,255,.32)';
+    ctx.fillStyle='rgba(11,33,47,.21)';
+    const rows=Math.max(1,Math.round(height/spacing));
+    for(let row=0;row<rows;row++){
+      const y=(row+.5)*height/rows;
+      for(let x=(row%2?.36:.54)*step;x<width;x+=step){
+        ctx.save();ctx.translate(x,y);ctx.rotate(-26*Math.PI/180);
+        ctx.strokeText(label,0,0);ctx.fillText(label,0,0);ctx.restore();
+      }
+    }
+    ctx.restore();
+  }
+  async function verify(value){
+    if(hosted){
+      const response=await fetch('/check',{method:'POST',body:new URLSearchParams({code:value}),cache:'no-store'});
+      if(response.status===429)throw new Error('Too many attempts. Please wait a minute.');
+      if(response.status!==204 && response.status!==403)throw new Error('Unable to reach the access service.');
+      return response.status===204;
+    }
+    const now=new Date();
+    return value==='7'+(now.getHours()%12||12)+String(now.getMinutes()).padStart(2,'0');
+  }
+  function challenge(purpose){
+    if(active)return Promise.resolve(false);
+    const opening=purpose==='open', cleaning=purpose==='watermark';
+    const d=template.content.firstElementChild.cloneNode(true);
+    const f=d.querySelector('form'), input=f.elements.code, error=d.querySelector('.access-error');
+    const submit=f.querySelector('[type="submit"]'), cancel=f.querySelector('[type="button"]');
+    if(!opening){
+      d.classList.add('access-confirm');
+      d.querySelector('h2').textContent=cleaning?'Remove watermark?':'Confirm download';
+      d.querySelector('p').textContent=cleaning?'Enter the current code to remove watermarks from this editor and its exports until you reload.':'Enter the current code to authorize this download.';
+      submit.textContent=cleaning?'Remove watermark':'Download';
+      cancel.hidden=false;
+    }
+    document.body.append(d);
+    return new Promise(resolve=>{
+      const finish=value=>{
+        if(active!==d)return;
+        input.value='';d.close();d.remove();active=null;resolve(value);
+      };
+      active=d;
+      cancel.onclick=()=>finish(false);
+      d.oncancel=e=>{e.preventDefault();if(!opening)finish(false);};
+      input.oninput=()=>{
+        input.value=input.value.replace(/\D/g,'').slice(0,5);
+        input.removeAttribute('aria-invalid');error.textContent='';
+      };
+      f.onsubmit=async e=>{
+        e.preventDefault();if(submit.disabled)return;
+        submit.disabled=true;
+        try {
+          const value=input.value.trim();
+          if(waitUntil>Date.now())throw new Error('Please wait a few seconds and try again.');
+          if(!/^\d{4,5}$/.test(value))throw new Error('Enter a 4 or 5 digit code.');
+          const ok=await verify(value);
+          if(active!==d)return;
+          if(ok){attempts=0;finish(true);return;}
+          if(++attempts>=5){waitUntil=Date.now()+10000;attempts=0;}
+          throw new Error('Incorrect code. Try the current code.');
+        }catch(err){
+          error.textContent=err.message||'Could not check the code.';
+          input.setAttribute('aria-invalid','true');input.focus();input.select();
+        }finally{submit.disabled=false;}
+      };
+      d.showModal();input.focus({preventScroll:true});
+    });
+  }
+  async function open(){
+    setMarks(true);
+    if(!hosted)await challenge('open');
+    root.classList.remove('studio-locked');
+  }
+  const ready=open();
+  control.addEventListener('click',async()=>{
+    if(job||active)return;
+    if(!marks){setMarks(true);return;}
+    if(await challenge('watermark'))setMarks(false);
+  });
+  async function requireDownload(action){
+    if(job||active||root.classList.contains('studio-locked'))return;
+    job=true;
+    try{
+      if(!await challenge('download'))return;
+      ticket=true;
+      return await action();
+    }finally{job=false;ticket=false;}
+  }
+  function deliver(action){
+    if(!ticket)return requireDownload(()=>deliver(action));
+    ticket=false;
+    return action();
+  }
+  // Back/forward restoration can otherwise revive an already unlocked page.
+  window.addEventListener('pagehide',e=>{if(e.persisted)root.classList.add('studio-locked');});
+  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
+  return Object.freeze({ready,requireDownload,deliver,markCanvas,htmlMark});
+})();
+
+</script>
 <script>
 'use strict';
 
@@ -1797,7 +2030,8 @@ function icon(name, size = 19) {
 (() => {
   'use strict';
 
-  function download(blob, filename) {
+  function download(blob,filename){return StudioAccess.deliver(()=>saveBlob(blob,filename));}
+  function saveBlob(blob, filename) {
     const href = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.download = filename;
@@ -1860,6 +2094,7 @@ function icon(name, size = 19) {
     const scroller = copy.querySelector('.mail-scroll');
     if (scroller) {
       scroller.style.overflow = 'hidden';
+      if (frame.clipHeight!=null) scroller.style.clipPath='inset(0 0 max(0px, calc(100% - '+frame.clipHeight+'px)) 0)';
       const content = scroller.querySelector('.mail-content');
       if (content) content.style.transform = 'translateY(' + -scrollTop + 'px)';
     }
@@ -1889,10 +2124,7 @@ function icon(name, size = 19) {
     });
   }
 
-  async function save(screen, {width, height, full = false, filename = 'mail.png'}) {
-    if (!window.mailExportCSS) throw new Error('Missing preview styles. Open the complete Mail Studio package.');
-    await document.fonts.ready;
-    const frame = dimensions(screen, width, height, full);
+  async function render(screen, frame, type = 'image/png') {
     const image = await imageFromSVG(snapshot(screen, frame));
     const canvas = document.createElement('canvas');
     canvas.width = frame.width;
@@ -1901,16 +2133,23 @@ function icon(name, size = 19) {
       const context = canvas.getContext('2d');
       if (!context) throw new Error('The browser could not allocate this PNG. Try a smaller size.');
       context.drawImage(image, 0, 0);
-      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-      if (!blob) throw new Error('The browser could not save the PNG. Try a smaller size.');
-      download(blob, filename);
-      return {width: frame.width, height: frame.height};
+      StudioAccess.markCanvas(context);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, type, .96));
+      if (!blob || blob.type!==type) throw new Error('The browser could not save the image. Try a smaller size.');
+      return blob;
     } finally {
       canvas.width = canvas.height = 0;
     }
   }
 
-  window.MailCapture = Object.freeze({save, download});
+  async function save(screen, {width, height, full = false, filename = 'mail.png'}) {
+    if (!window.mailExportCSS) throw new Error('Missing preview styles. Open the complete Mail Studio package.');
+    await document.fonts.ready;
+    const frame = dimensions(screen, width, height, full);
+    download(await render(screen, frame), filename);
+    return {width: frame.width, height: frame.height};
+  }
+  window.MailCapture = Object.freeze({save, download, render});
 })();
 
 </script>
@@ -2403,7 +2642,8 @@ function renderPane(i,position){
     </div>
     <div class="viewport-shell" style="aspect-ratio:${width}/${height}"><div class="mail-screen ${mode}" style="width:${w}px;height:${h}px">${web?desktop(i):phone(i)}</div></div>
     <div class="export-tools"><button data-act="save">${icon('Download',17)}Save screenshot</button>
-    ${btn('save-menu','ChevronDown','More screenshot options','','more-save',18)}</div>`;
+    ${btn('save-menu','ChevronDown','More screenshot options','','more-save',18)}</div>
+    ${view.active?MailDownloads.controls(i):''}`;
   const shell=$('.viewport-shell',pane);
   watcher.observe(shell);scalePane(pane);
   const scroller=$('.mail-scroll',pane);
@@ -2803,7 +3043,8 @@ function enlarge(i){
   b.innerHTML=icon('Minimize2',17);b.title='Exit large preview';b.setAttribute('aria-label',b.title);
   scalePane(pane);b.focus({preventScroll:true});
 }
-async function screenshot(i,full=false){
+function screenshot(i,full=false){return StudioAccess.requireDownload(()=>saveScreenshot(i,full))}
+async function saveScreenshot(i,full){
   const pane=paneOf(i),screen=$('.mail-screen',pane),d=M.project.device;
   updateClock();
   const buttons=$$('.export-tools button',pane);
@@ -2814,6 +3055,456 @@ async function screenshot(i,full=false){
   }finally{buttons.forEach(b=>b.disabled=false)}
 }
 function showSettings(){exitLarge();$('#settings').scrollIntoView({behavior:'smooth',block:'center'});$('.sizes input').focus({preventScroll:true})}
+
+</script>
+<script>
+'use strict';
+
+// Local file writers. Each finished image is retained as a compressed Blob,
+// so generating a long conversation only needs one full-resolution canvas.
+const ChatFiles = (() => {
+  const ascii = new TextEncoder();
+  const hex = (n, size=2) => n.toString(16).padStart(size,'0');
+  const crcTable = Uint32Array.from({length:256}, (_,value) => {
+    for (let i=0; i<8; i++) value = value & 1 ? (value >>> 1) ^ 0xedb88320 : value >>> 1;
+    return value;
+  });
+
+  function zip() {
+    // ZIP STORE keeps PNG files intact without re-compressing them.
+    const data=[], directory=[];
+    let offset=0, directorySize=0;
+    const now=new Date();
+    const date=((now.getFullYear()-1980)<<9) | ((now.getMonth()+1)<<5) | now.getDate();
+    const time=(now.getHours()<<11) | (now.getMinutes()<<5) | (now.getSeconds()>>1);
+    async function add(path,blob) {
+      const name=ascii.encode(path);
+      const next=offset+30+name.length+blob.size;
+      if (next+directorySize+46+name.length+22>=0xffffffff || directory.length>=65534)
+        throw new Error('This ZIP is too large. Choose a smaller screenshot size or save one conversation at a time.');
+      const bytes=new Uint8Array(await blob.arrayBuffer());
+      let crc=0xffffffff;
+      for(let i=0;i<bytes.length;i++) crc=crcTable[(crc^bytes[i])&255]^(crc>>>8);
+      crc=(crc^0xffffffff)>>>0;
+      const local=new Uint8Array(30+name.length), header=new DataView(local.buffer);
+      header.setUint32(0,0x04034b50,true);
+      header.setUint16(4,20,true);
+      header.setUint16(6,0x0800,true);
+      header.setUint16(10,time,true);
+      header.setUint16(12,date,true);
+      header.setUint32(14,crc,true);
+      header.setUint32(18,blob.size,true);
+      header.setUint32(22,blob.size,true);
+      header.setUint16(26,name.length,true);
+      local.set(name,30);
+      const central=new Uint8Array(46+name.length), entry=new DataView(central.buffer);
+      entry.setUint32(0,0x02014b50,true);
+      entry.setUint16(4,20,true);
+      central.set(local.subarray(4,30),6);
+      entry.setUint32(42,offset,true);
+      central.set(name,46);
+      directory.push(central);
+      directorySize+=central.length;
+      data.push(local,blob);
+      offset=next;
+    }
+    function finish() {
+      const end=new DataView(new ArrayBuffer(22));
+      end.setUint32(0,0x06054b50,true);
+      end.setUint16(8,directory.length,true);
+      end.setUint16(10,directory.length,true);
+      end.setUint32(12,directorySize,true);
+      end.setUint32(16,offset,true);
+      return new Blob([...data,...directory,end],{type:'application/zip'});
+    }
+    return {add,finish};
+  }
+
+  function pdf(frame,pixels) {
+    // The photographic layer preserves the phone's typography, icons and emoji.
+    // A positioned Unicode layer makes visible message text searchable offline.
+    const chunks=[],offsets=[0],pages=[],fonts=[],codes=new Map();
+    const unit=Math.min(1,14400/Math.max(frame.width,frame.height));
+    const pt=n=>+(n*unit).toFixed(4);
+    const w=pt(frame.width),h=pt(frame.height);
+    let cursor=0;
+    function write(part) {
+      if (typeof part==='string')part=ascii.encode(part);
+      chunks.push(part);
+      cursor+=part.size??part.byteLength;
+    }
+    const reserve=()=>offsets.push(0)-1;
+    function object(body,id=reserve()) {
+      offsets[id]=cursor;
+      write(id+' 0 obj\n'+body+'\nendobj\n');
+      return id;
+    }
+    function stream(body,attrs='') {
+      if(typeof body==='string')body=ascii.encode(body);
+      const id=reserve();offsets[id]=cursor;
+      write(`${id} 0 obj\n<< /Length ${body.size??body.byteLength} ${attrs} >>\nstream\n`);
+      write(body);
+      write('\nendstream\nendobj\n');
+      return id;
+    }
+    write('%PDF-1.7\n%');write(Uint8Array.of(226,227,207,211,10));
+    const catalog=reserve(),tree=reserve(),resources=reserve();
+    function code(ch){
+      if(!codes.has(ch)) {
+        if(!fonts.length || fonts.at(-1).length===255)fonts.push([]);
+        codes.set(ch,{font:fonts.length-1,value:hex(fonts.at(-1).push(ch))});
+      }
+      return codes.get(ch);
+    }
+    function fontTables() {
+      const refs=[];
+      // A blank Type 3 glyph gives the selection layer a consistent advance.
+      const blank=stream('600 0 d0\n');
+      fonts.forEach((letters,index)=>{
+        const names=letters.map((_,n)=>'/g'+(n+1));
+        const pairs=letters.map((ch,n)=>{
+          let utf16='';
+          for(let j=0;j<ch.length;j++)utf16+=hex(ch.charCodeAt(j),4);
+          return '<'+hex(n+1)+'> <'+utf16+'>';
+        });
+        let cmap=`/CIDInit /ProcSet findresource begin
+12 dict begin begincmap
+/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def
+/CMapName /ChatUnicode${index} def
+/CMapType 2 def
+1 begincodespacerange <00> <ff> endcodespacerange\n`;
+        for(let j=0;j<pairs.length;j+=100){
+          const group=pairs.slice(j,j+100);
+          cmap+=group.length+' beginbfchar\n'+group.join('\n')+'\nendbfchar\n';
+        }
+        const map=stream(cmap+'endcmap CMapName currentdict /CMap defineresource pop end end\n');
+        const font=object(`<< /Type /Font /Subtype /Type3 /FontBBox [0 -200 600 800]
+/FontMatrix [0.001 0 0 0.001 0 0] /FirstChar 1 /LastChar ${letters.length}
+/Widths [${'600 '.repeat(letters.length)}]
+/CharProcs << ${names.map(n=>n+' '+blank+' 0 R').join(' ')} >>
+/Encoding << /Type /Encoding /Differences [1 ${names.join(' ')}] >>
+/Resources << >> /ToUnicode ${map} 0 R >>`);
+        refs.push('/F'+index+' '+font+' 0 R');
+      });
+      object('<< '+refs.join(' ')+' >>',resources);
+    }
+    function add(jpeg,lines){
+      const image=stream(jpeg,`/Type /XObject /Subtype /Image /Width ${pixels.width} /Height ${pixels.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode`);
+      let ops=`q ${w} 0 0 ${h} 0 0 cm /Screen Do Q\nBT 3 Tr\n`;
+      for(const line of lines){
+        const chars=Array.from(line.text,code);
+        if(!chars.length || !line.width || !line.height)continue;
+        const sx=pt(line.width/(chars.length*.6)),sy=pt(line.height);
+        ops+=`${sx} 0 0 ${sy} ${pt(line.x)} ${pt(frame.height-line.y-line.height*.8)} Tm\n`;
+        let font=-1;
+        for(const c of chars){
+          if(c.font!==font){
+            if(font>=0)ops+='> Tj ';
+            font=c.font;ops+='/F'+font+' 1 Tf <';
+          }
+          ops+=c.value;
+        }
+        ops+='> Tj\n';
+      }
+      const content=stream(ops+'ET\n');
+      pages.push(object(`<< /Type /Page /Parent ${tree} 0 R /MediaBox [0 0 ${w} ${h}]
+/Resources << /XObject << /Screen ${image} 0 R >> /Font ${resources} 0 R >>
+/Contents ${content} 0 R >>`));
+    }
+    function finish(){
+      fontTables();
+      object(`<< /Type /Pages /Count ${pages.length} /Kids [${pages.map(n=>n+' 0 R').join(' ')}] >>`,tree);
+      object(`<< /Type /Catalog /Pages ${tree} 0 R >>`,catalog);
+      const xref=cursor;
+      write(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+      for(const n of offsets.slice(1))write(String(n).padStart(10,'0')+' 00000 n \n');
+      write(`trailer\n<< /Size ${offsets.length} /Root ${catalog} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+      return new Blob(chunks,{type:'application/pdf'});
+    }
+    return {add,finish};
+  }
+  return {zip,pdf};
+})();
+
+</script>
+<script>
+'use strict';
+
+// Export a separate expanded copy. No preview scroll, reader preferences,
+// attachments, unsent drafts or unrelated mailbox entries are serialized.
+const MailDownloads=(()=>{
+  let busy=false;
+  function controls(i) {
+    return `<div class="conversation-downloads" role="group" aria-label="${roles[i]} full conversation">
+      <strong>Full conversation</strong>
+      <div>
+        <button type="button" data-act="save-conversation" data-value="pdf" title="Save every email in one searchable PDF">${icon('FileText',16)}PDF</button>
+        <button type="button" data-act="save-conversation" data-value="zip" title="Save numbered screenshots at the selected size">${icon('FileArchive',16)}PNG ZIP</button>
+        <button type="button" data-act="save-conversation" data-value="html" title="Save just this conversation as an offline webpage">${icon('File',16)}HTML</button>
+      </div>
+    </div>`;
+  }
+
+  function threadMarkup(i,thread,mode,html=false) {
+    const state={...views[i],collapsed:new Set()};
+    if(html) {
+      state.details=new Set(thread.messages.map(m=>m.id));
+      state.quotes=new Set();
+    }
+    return renderThread(thread,i,state,mode);
+  }
+
+  function htmlDocument(i,thread,mode) {
+    const main=document.createElement('main');
+    main.className='mail-screen '+mode;
+    main.innerHTML=threadMarkup(i,thread,mode,true);
+    for(const node of $$('.mt-controls,.mt-security,.mt-quote-toggle,.mt-recipient svg,.mt-file > svg:last-child',main))node.remove();
+    for(const b of $$('button',main)){
+      const part=document.createElement('span');
+      part.className=b.className;
+      if(b.getAttribute('aria-pressed')==='true')part.setAttribute('aria-pressed','true');
+      part.append(...b.childNodes);
+      if(b.matches('.mt-link')&&b.dataset.url){
+        part.title=b.dataset.url;
+        if(part.textContent!==b.dataset.url)part.append(' ('+b.dataset.url+')');
+      }
+      b.replaceWith(part);
+    }
+    for(const node of $$('[data-id],[data-act],[data-message]',main)) {
+      for(const attr of ['data-id','data-act','data-message','title'])node.removeAttribute(attr);
+    }
+    const title=esc(thread.subject||'Conversation');
+    return new Blob([`<!doctype html><html lang="en"><head>
+      <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+      <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+      <title>${title}</title>
+      <style>${window.mailExportCSS}
+      html,body{background:#e8edf4;margin:0}
+      .mail-screen{position:relative;margin:0 auto;min-height:100vh;height:auto;width:100%;max-width:520px;overflow:visible;box-shadow:0 0 22px #18294712}
+      .mail-screen.web{max-width:1040px;background:white}
+      .mail-screen .mt-thread,.mail-screen.web .mt-thread{padding-block:16px;min-width:0}
+      .mail-screen .mt-thread *{cursor:auto}
+      .mail-screen .mt-thread .mt-photo,.mail-screen .mt-thread .mt-recipient{display:block}
+      .mail-screen .mt-file{min-width:0;max-width:100%}
+      .mail-screen .mt-file strong{white-space:normal;overflow-wrap:anywhere}
+      .mail-screen .mt-addresses{max-width:100%;overflow-wrap:anywhere}
+      .mail-screen .mt-thread img{max-width:100%}
+      @media(max-width:580px){.mail-screen.web .mt-title{padding-left:16px}.mail-screen.web .mt-message{padding:14px}.mail-screen.web .mt-body{margin-left:0}.mail-screen.web .mt-email{display:none}.mail-screen .mt-date{font-size:10px}}
+      @media print{.mail-screen,.mail-screen .mt-messages{display:block;box-shadow:none;max-width:none;min-height:0}.mt-title,.mt-heading{break-after:avoid}img,.mt-addresses,.mt-signature,.mt-file{break-inside:avoid}}
+      </style></head><body>${main.outerHTML}${StudioAccess.htmlMark()}</body>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</html>`],{type:'text/html;charset=utf-8'});
+  }
+
+  // Split each text node by measured browser lines. Lines are also used for
+  // page breaks so a long paragraph can continue on the next phone screen.
+  function textBoxes(content,origin) {
+    const walker=document.createTreeWalker(content,NodeFilter.SHOW_TEXT);
+    const range=document.createRange(), lines=[];
+    let node;
+    while((node=walker.nextNode())) {
+      if(!node.data.trim()||node.parentElement.closest('svg'))continue;
+      const pieces=[];
+      function visit(start,end) {
+        range.setStart(node,start);range.setEnd(node,end);
+        const rects=range.getClientRects();
+        if(!rects.length)return;
+        let mid=Math.floor((start+end)/2);
+        if(node.data.charCodeAt(mid)>=0xdc00&&node.data.charCodeAt(mid)<=0xdfff)mid++;
+        if(start<mid&&mid<end&&Math.abs(rects[0].top-rects[rects.length-1].top)>4){
+          visit(start,mid);visit(mid,end);return;
+        }
+        const r=range.getBoundingClientRect();
+        const part=node.data.slice(start,end),last=pieces.at(-1);
+        if(last&&Math.abs(last.top-r.top)<4){
+          last.left=Math.min(last.left,r.left);
+          last.right=Math.max(last.right,r.right);
+          last.text+=part;
+        }else pieces.push({top:r.top,left:r.left,right:r.right,height:r.height,text:part});
+      }
+      for(const match of node.data.matchAll(/[^\r\n]+/g))visit(match.index,match.index+match[0].length);
+      for(const r of pieces)if(r.height>0&&r.right>r.left&&r.text.trim()){
+        lines.push({x:r.left-origin.left,y:r.top-origin.top,width:r.right-r.left,height:r.height,text:r.text});
+      }
+    }
+    return lines;
+  }
+
+  function pageLayout(screen) {
+    const scroller=$('.mail-scroll',screen),content=$('.mail-content',scroller);
+    const frame=screen.getBoundingClientRect(),origin=content.getBoundingClientRect();
+    const capacity=scroller.getBoundingClientRect().height;
+    if(capacity<96)throw new Error('Choose a taller screen size to save the thread.');
+    // Fit tall photos on one page without cropping their visible image.
+    for(const img of $$('.mt-photo img',content))img.style.maxHeight=Math.min(capacity-14,parseFloat(getComputedStyle(img).maxHeight)||capacity)+'px';
+    const height=content.getBoundingClientRect().height;
+    const lines=textBoxes(content,origin);
+    const spans=lines.map(l=>({top:l.y+1.3,bottom:l.y+l.height-1.3}));
+    function box(el) {
+      const rect=el.getBoundingClientRect();
+      return {top:rect.top-origin.top,bottom:rect.bottom-origin.top};
+    }
+    for(const node of $$('img,.mt-heading,.mt-signature,.mt-file,.mt-reactions,.web-actions,.mt-title',content)){
+      const span=box(node);
+      if(span.bottom-span.top<capacity-6)spans.push(span);
+    }
+    // Reserve at least the first line of the body with its author where possible.
+    for(const message of $$('.mt-message',content)){
+      const body=$('.mt-body',message);
+      if(!body)continue;
+      const top=box(message).top,bottom=Math.min(box(message).bottom,box(body).top+20);
+      if(bottom-top<capacity*.75)spans.push({top,bottom});
+    }
+    spans.sort((a,b)=>a.top-b.top);
+    const merged=[];
+    for(const s of spans){
+      const last=merged.at(-1);
+      if(last&&last.bottom>s.top&&Math.max(last.bottom,s.bottom)-last.top<capacity-6)last.bottom=Math.max(last.bottom,s.bottom);
+      else merged.push({...s});
+    }
+    const pages=[];
+    let y=0;
+    while(y<height){
+      let end=Math.min(height,y+capacity);
+      if(end<height){
+        for(let j=merged.length-1;j>=0;j--){
+          const block=merged[j];
+          if(block.top<end&&block.bottom>end&&block.top>y+1)end=block.top;
+        }
+        // Avoid a final screen containing only the bottom padding.
+        if(!spans.some(s=>s.bottom>end+.1))end=height;
+      }
+      const at=y;
+      const text=lines.filter(l=>l.y+l.height/2>=at&&l.y+l.height/2<end).map(l=>({
+        ...l,x:l.x+origin.left-frame.left,y:l.y+origin.top-frame.top-at
+      }));
+      pages.push({scrollTop:at,clipHeight:Math.min(capacity,end-at),text});
+      y=end;
+    }
+    return pages;
+  }
+
+  function applyDimensions() {
+    const form=$('.sizes');
+    if(!form.reportValidity())return false;
+    const {wide,high}=form.elements;
+    const size=M.project.device[M.project.device.mode];
+    if(size.width!==+wide.value||size.height!==+high.value){
+      if(+wide.value*+high.value>33554432){form.requestSubmit();return false;}
+      form.requestSubmit();
+    }
+    return true;
+  }
+  async function exportFile(i,format) {
+    const thread=current(i),mode=M.project.device.mode;
+    if(!thread||busy)return;
+    const title=thread.subject||'Conversation';
+    const name=title.replace(/[\\/:*?"<>|\u0000-\u001F\u202a-\u202e\u2066-\u2069]/g,' ').trim().replace(/\s+/g,'-').slice(0,65)||'Conversation';
+    const file='Mail-'+name+'-'+roles[i]+'-'+mode;
+    if(format==='html'){
+      MailCapture.download(htmlDocument(i,thread,mode),file+'.html');
+      toast('Conversation saved as HTML');return;
+    }
+    if(!applyDimensions())return;
+    updateClock();
+    const source=$('.mail-screen',paneOf(i)),screen=source.cloneNode(true);
+    const size=M.project.device[mode],zip=format==='zip';
+    const width=parseFloat(source.style.width),height=parseFloat(source.style.height);
+    const scale=zip?1:Math.max(1,Math.min((mode==='phone'?3:1.5)*width/size.width,4096/Math.max(size.width,size.height)));
+    const pixels={width:Math.round(scale*size.width),height:Math.round(scale*size.height)};
+    Object.assign(screen.style,{position:'relative',transform:'none',inset:'auto'});
+    for(const overlay of $$('.drawer-scrim,.ph-drawer,[data-omit]',screen))overlay.remove();
+    for(const input of $$('input.mail-search',screen)){input.value='';input.removeAttribute('value');}
+    $('.mt-thread',screen).outerHTML=threadMarkup(i,thread,mode);
+    const stage=document.createElement('div');
+    stage.style.cssText='position:fixed;left:0;top:0;visibility:hidden;width:1px;height:1px;overflow:hidden;pointer-events:none';
+    stage.inert=true;stage.append(screen);document.body.append(stage);
+    const dialog=modal(zip?'Saving screenshots':'Creating PDF',`<p class="export-mail-subject">${esc(title)}</p>
+      <progress class="mail-progress"></progress><div class="actions"><span role="status">Preparing messages…</span>
+      <button class="secondary" data-act="close">Cancel</button></div>`,'small mail-export-dialog');
+    busy=true;
+    try{
+      await document.fonts.ready;
+      await Promise.all($$('img',screen).map(img=>img.decode().catch(()=>{})));
+      if(!dialog.open)return;
+      const pages=pageLayout(screen);
+      if(!pages.length)throw new Error('Open a conversation with messages first.');
+      const writer=zip?ChatFiles.zip():ChatFiles.pdf({width,height},pixels);
+      const progress=$('progress',dialog);
+      progress.max=pages.length;
+      for(const [n,page] of pages.entries()){
+        if(!dialog.open)return;
+        progress.value=n;
+        $('[role="status"]',dialog).textContent=(zip?'Screen ':'Page ')+(n+1)+' of '+pages.length;
+        const frame={...pixels,logicalWidth:width,logicalHeight:height,scrollTop:page.scrollTop,clipHeight:page.clipHeight};
+        const blob=await MailCapture.render(screen,frame,zip?'image/png':'image/jpeg');
+        if(!dialog.open)return;
+        if(zip)await writer.add(String(n+1).padStart(Math.max(4,String(pages.length).length),'0')+'.png',blob);
+        else writer.add(blob,page.text);
+        progress.value=n+1;
+        await new Promise(resolve=>setTimeout(resolve,0));
+      }
+      if(!dialog.open)return;
+      MailCapture.download(writer.finish(),file+(zip?'-'+pixels.width+'x'+pixels.height+'.zip':'.pdf'));
+      toast(zip?'Saved '+pages.length+' PNGs in one ZIP':'Conversation saved as PDF');
+    }finally{
+      stage.remove();busy=false;
+      if(dialog.open)dialog.close();
+    }
+  }
+  function start(i,format) {
+    if(!current(i)||busy)return;
+    return StudioAccess.requireDownload(async()=>{
+      try{await exportFile(i,format)}catch(error){failure(error)}
+    });
+  }
+  return Object.freeze({controls,start});
+})();
 
 </script>
 <script>
@@ -2926,6 +3617,7 @@ async function action(el){
     case 'exit': exitLarge();break;
     case 'enlarge': enlarge(i);break;
     case 'settings': showSettings();break;
+    case 'save-conversation': await MailDownloads.start(i,value);break;
     case 'save': await screenshot(i);break;
     case 'save-menu': menu(roles[i]+' screenshot',[
       ['ScanLine','Visible screen',()=>screenshot(i)],['ArrowDownToLine',t?'Full conversation':'Full mailbox list',()=>screenshot(i,true)],['Settings','Screen settings',showSettings]]);break;
@@ -3051,6 +3743,7 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&e.target.closest('#editor'))$('#editor').requestSubmit();
 });
 (async()=>{
+  await StudioAccess.ready;
   $$('[data-icon]').forEach(node=>node.outerHTML=icon(node.dataset.icon,18));
   let saved,problem;
   try{saved=await MailStore.load()}catch(e){problem=e}
@@ -3060,52 +3753,5 @@ document.addEventListener('keydown',e=>{
 })().catch(failure);
 
 </script>
-</body>
-<!--
-ISC License
-
-Copyright (c) 2026 Lucide Icons and Contributors
-
-Permission to use, copy, modify, and/or distribute this software for any
-purpose with or without fee is hereby granted, provided that the above
-copyright notice and this permission notice appear in all copies.
-
-THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
-WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
-MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
-ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
-WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
-ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
-OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-
----
-
-The following Lucide icons are derived from the Feather project:
-
-airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
-
-The MIT License (MIT) (for the icons listed above)
-
-Copyright (c) 2013-present Cole Bemis
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
--->
-</html>
+</body></html>
 
